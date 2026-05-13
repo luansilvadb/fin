@@ -7,5 +7,26 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
+
+model Household {
+  id          String   @id @default(uuid())
+  name        String
+  inviteCode  String   @unique
+  splitMode   String   // 'EQUAL' | 'PERCENTAGE'
+  members     Member[]
+
+  @@map("households")
+}
+
+model Member {
+  id           String    @id @default(uuid())
+  userId       String    @unique
+  householdId  String
+  role         String    // 'ADMIN' | 'MEMBER'
+  percentage   Float?    // Only for 'PERCENTAGE' mode
+  household    Household @relation(fields: [householdId], references: [id])
+
+  @@map("members")
+}
+
