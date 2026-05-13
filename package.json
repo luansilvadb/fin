@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@quasar/extras": "^1.16.4",
+    "@supabase/supabase-js": "^2.105.4",
     "pinia": "^3.0.1",
     "quasar": "^2.16.0",
     "register-service-worker": "^1.7.2",
@@ -35,6 +36,7 @@
     "eslint-plugin-vue": "^10.8.0",
     "globals": "^17.4.0",
     "prettier": "^3.8.1",
+    "prisma": "^7.8.0",
     "typescript": "^5.9.3",
     "vite-plugin-checker": "^0.12.0",
     "vue-eslint-parser": "^10.4.0",
