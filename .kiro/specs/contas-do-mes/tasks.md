@@ -6,7 +6,7 @@
   - _Requirements: 1.1, 2.1_
   - _Boundary: prisma/schema.prisma_
 
-- [ ] 1.2 Implementar `SupabaseBillAdapter.ts`
+- [x] 1.2 Implementar `SupabaseBillAdapter.ts`
   - CRUD completo para despesas e contas.
   - _Requirements: 1.1, 2.2, 3.1_
   - _Boundary: src/adapters/supabase/_
