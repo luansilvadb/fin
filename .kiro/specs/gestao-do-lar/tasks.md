@@ -26,7 +26,7 @@
   - _Requirements: 1.1, 2.1_
   - _Boundary: src/pages/_
 
-- [ ] 3.2 Criar `InviteCodeCard.vue` e lista de membros (P)
+- [x] 3.2 Criar `InviteCodeCard.vue` e lista de membros (P)
   - Exibir código para o admin e a lista de quem já entrou.
   - _Requirements: 3.1, 3.2, 3.3_
   - _Boundary: src/components/_
