@@ -33,7 +33,7 @@
 
 ## 4. Segurança
 
-- [ ] 4.1 Configurar RLS no Supabase para isolamento (P)
+- [x] 4.1 Configurar RLS no Supabase para isolamento (P)
   - Garantir que um membro de um lar não possa ler dados de outro lar.
   - _Requirements: 4.1_
   - _Boundary: Supabase Policies_
