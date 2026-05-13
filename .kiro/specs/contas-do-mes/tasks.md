@@ -1,7 +1,8 @@
 # Implementation Plan: contas-do-mes
 
 ## 1. Schema e Adapters
-- [ ] 1.1 Atualizar Schema Prisma com `recurring_expenses` e `monthly_bills` (P)
+
+- [x] 1.1 Atualizar Schema Prisma com `recurring_expenses` e `monthly_bills` (P)
   - _Requirements: 1.1, 2.1_
   - _Boundary: prisma/schema.prisma_
 
@@ -11,6 +12,7 @@
   - _Boundary: src/adapters/supabase/_
 
 ## 2. Lógica e Estado
+
 - [ ] 2.1 Implementar `BillService.ts` com lógica de geração (P)
   - Garantir que as contas do mês atual existam ao carregar o dashboard.
   - _Requirements: 2.1_
@@ -22,6 +24,7 @@
   - _Boundary: src/stores/_
 
 ## 3. Interface de Usuário (UI)
+
 - [ ] 3.1 Criar `BillsPage.vue` e `BillCard.vue` (P)
   - Visualização em lista com badges de status (Paga, Pendente, Atrasada).
   - _Requirements: 2.2, 4.1_

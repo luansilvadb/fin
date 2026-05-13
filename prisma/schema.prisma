@@ -15,6 +15,7 @@ model Household {
   inviteCode  String   @unique @map("invite_code")
   splitMode   String   @map("split_mode") // 'EQUAL' | 'PERCENTAGE'
   members     Member[]
+  recurringExpenses RecurringExpense[]
 
   @@map("households")
 }
@@ -30,4 +31,29 @@ model Member {
   @@map("members")
 }
 
+model RecurringExpense {
+  id           String   @id @default(uuid())
+  householdId  String   @map("household_id")
+  name         String
+  estimatedVal Float    @map("estimated_val")
+  dueDay       Int      @map("due_day")
+  archived     Boolean  @default(false)
+  bills        MonthlyBill[]
+  household    Household @relation(fields: [householdId], references: [id])
 
+  @@map("recurring_expenses")
+}
+
+model MonthlyBill {
+  id           String   @id @default(uuid())
+  expenseId    String   @map("expense_id")
+  month        Int
+  year         Int
+  actualVal    Float    @map("actual_val")
+  paidBy       String?  @map("paid_by") // MemberId
+  paidAt       DateTime? @map("paid_at")
+  status       String   // 'PENDING' | 'PAID'
+  expense      RecurringExpense @relation(fields: [expenseId], references: [id])
+
+  @@map("monthly_bills")
+}
