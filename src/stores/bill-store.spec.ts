@@ -3,7 +3,14 @@ vi.mock('src/boot/supabase', () => ({
   supabase: {},
 }));
 
-const { mockSync, mockGetRecurring, mockCreateRecurring, mockArchive, mockUpdateValue, mockRegisterPayment } = vi.hoisted(() => ({
+const {
+  mockSync,
+  mockGetRecurring,
+  mockCreateRecurring,
+  mockArchive,
+  mockUpdateValue,
+  mockRegisterPayment,
+} = vi.hoisted(() => ({
   mockSync: vi.fn(),
   mockGetRecurring: vi.fn(),
   mockCreateRecurring: vi.fn(),
@@ -13,7 +20,9 @@ const { mockSync, mockGetRecurring, mockCreateRecurring, mockArchive, mockUpdate
 }));
 
 vi.mock('src/adapters/supabase/supabase-bill-adapter', () => ({
-  SupabaseBillAdapter: function () { return {}; },
+  SupabaseBillAdapter: function () {
+    return {};
+  },
 }));
 
 vi.mock('src/core/services/bill-service', () => ({
@@ -41,8 +50,10 @@ describe('BillStore', () => {
 
   it('should load monthly bills', async () => {
     const store = useBillStore();
-    const mockBills = [{ id: 'b1', expenseId: 'e1', month: 5, year: 2026, actualVal: 100, status: 'PENDING' }];
-    
+    const mockBills = [
+      { id: 'b1', expenseId: 'e1', month: 5, year: 2026, actualVal: 100, status: 'PENDING' },
+    ];
+
     mockSync.mockResolvedValue(mockBills);
 
     await store.loadMonthlyBills('h1', 5, 2026);

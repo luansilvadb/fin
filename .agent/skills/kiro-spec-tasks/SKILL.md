@@ -2,20 +2,20 @@
 name: kiro-spec-tasks
 description: Generate implementation tasks for a specification
 metadata:
-  shared-rules: "tasks-generation.md, tasks-parallel-analysis.md"
+  shared-rules: 'tasks-generation.md, tasks-parallel-analysis.md'
 ---
-
 
 # Implementation Tasks Generator
 
 <background_information>
+
 - **Success Criteria**:
   - All requirements mapped to specific tasks
   - Tasks properly sized (1-3 hours each)
   - Clear task progression with proper hierarchy
   - Natural language descriptions focused on capabilities
   - A lightweight task-plan sanity review confirms the task graph is executable before `tasks.md` is written
-</background_information>
+    </background_information>
 
 <instructions>
 ## Execution Steps
@@ -23,12 +23,14 @@ metadata:
 ### Step 1: Load Context
 
 **Read all necessary context**:
+
 - `.kiro/specs/$1/spec.json`, `requirements.md`, `design.md`
 - `.kiro/specs/$1/tasks.md` (if exists, for merge mode)
 - Core steering context: `product.md`, `tech.md`, `structure.md`
 - Additional steering files only when directly relevant to requirements coverage, design boundaries, runtime prerequisites, or team conventions that affect task executability
 
 **Validate approvals**:
+
 - If `-y` flag provided: Auto-approve requirements and design in spec.json. Tasks approval is also handled automatically in Step 4.
 - Otherwise: Verify both approved (stop if not, see Safety & Fallback)
 - Determine sequential mode based on presence of `--sequential`
@@ -36,6 +38,7 @@ metadata:
 ### Step 2: Generate Implementation Tasks
 
 **Load generation rules and template**:
+
 - Read `rules/tasks-generation.md` from this skill's directory for principles
 - If `sequential` is false: Read `rules/tasks-parallel-analysis.md` from this skill's directory for parallel judgement criteria
 - Read `.kiro/settings/templates/specs/tasks.md` for format (supports `(P)` markers)
@@ -43,6 +46,7 @@ metadata:
 #### Parallel Research
 
 The following research areas are independent and can be executed in parallel:
+
 1. **Context loading**: Spec documents (requirements.md, design.md), steering files
 2. **Rules loading**: tasks-generation.md, tasks-parallel-analysis.md, tasks template
 
@@ -51,6 +55,7 @@ If multi-agent is enabled, spawn sub-agents for each area above. Otherwise execu
 After all parallel research completes, synthesize findings before generating tasks.
 
 **Generate task list following all rules**:
+
 - Use language specified in spec.json
 - Map all requirements to tasks
 - When documenting requirement coverage, list numeric requirement IDs only (comma-separated) without descriptive suffixes, parentheses, translations, or free-form labels
@@ -103,6 +108,7 @@ Before writing `tasks.md`, run one lightweight independent sanity review of the 
 ### Step 4: Finalize
 
 **Write tasks.md**:
+
 - Create/update `.kiro/specs/$1/tasks.md`
 - Update spec.json metadata:
   - Set `phase: "tasks-generated"`
@@ -112,6 +118,7 @@ Before writing `tasks.md`, run one lightweight independent sanity review of the 
   - Update `updated_at` timestamp
 
 **Approval**:
+
 - If auto-approve flag (`-y`) is provided:
   - Set `approvals.tasks.approved: true` in spec.json
   - Display task summary (task count, major groups, parallel markers)
@@ -127,20 +134,21 @@ Before writing `tasks.md`, run one lightweight independent sanity review of the 
     - Respond with guidance on what to adjust and re-run
 
 ## Critical Constraints
+
 - **Task Integration**: Every task must connect to the system (no orphaned work)
 - **Boundary annotations**: Required for `(P)` tasks, recommended for all (`_Boundary: ComponentName_`)
 - **Explicit dependencies**: Cross-boundary non-obvious dependencies declared with `_Depends: X.X_`
 - **Executable deliverable granularity**: Each task must produce a verifiable deliverable (file, endpoint, UI component, config). Infrastructure tasks (project scaffolding, manifest, host integration, build config) must be explicit — never assume they exist
 - **Observable done state**: Each executable sub-task must include at least one detail bullet that makes the completed state visible without adding new bookkeeping fields
 - **No implicit prerequisites**: If a task requires a runtime, SDK, framework setup, or config file, that setup must be a separate preceding task
-</instructions>
+  </instructions>
 
 ## Output Description
 
 Provide brief summary in the language specified in spec.json:
 
 1. **Status**: Confirm tasks generated at `.kiro/specs/$1/tasks.md`
-2. **Task Summary**: 
+2. **Task Summary**:
    - Total: X major tasks, Y sub-tasks
    - All Z requirements covered
    - Average task size: 1-3 hours per sub-task
@@ -160,25 +168,30 @@ Provide brief summary in the language specified in spec.json:
 ### Error Scenarios
 
 **Requirements or Design Not Approved**:
+
 - **Stop Execution**: Cannot proceed without approved requirements and design
 - **User Message**: "Requirements and design must be approved before task generation"
 - **Suggested Action**: "Run `/kiro-spec-tasks $1 -y` to auto-approve both and proceed"
 
 **Missing Requirements or Design**:
+
 - **Stop Execution**: Both documents must exist
 - **User Message**: "Missing requirements.md or design.md at `.kiro/specs/$1/`"
 - **Suggested Action**: "Complete requirements and design phases first"
 
 **Incomplete Requirements Coverage**:
+
 - **Warning**: "Not all requirements mapped to tasks. Review coverage."
 - **User Action Required**: Confirm intentional gaps or regenerate tasks
 
 **Spec Gap Found During Task Review**:
+
 - **Stop Execution**: Do not write a patched-over `tasks.md`
 - **User Message**: "Requirements/design do not provide enough clear coverage to generate an executable task plan"
 - **Suggested Action**: "Refine requirements.md or design.md, then re-run `/kiro-spec-tasks $1`"
 
 **Template/Rules Missing**:
+
 - **User Message**: "Template or rules files missing in `.kiro/settings/`"
 - **Fallback**: Use inline basic structure with warning
 - **Suggested Action**: "Check repository setup or restore template files"
@@ -188,5 +201,6 @@ Provide brief summary in the language specified in spec.json:
 ### Next Phase: Implementation
 
 Tasks are approved in Step 4 via user confirmation. Once approved:
+
 - Autonomous implementation: `/kiro-impl $1`
 - Specific tasks only: `/kiro-impl $1 1.1,1.2`

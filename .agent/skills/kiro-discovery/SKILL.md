@@ -3,15 +3,15 @@ name: kiro-discovery
 description: Entry point for new work. Determines the best action path or work decomposition (update existing spec, create new spec, mixed decomposition, or no spec needed) and refines ideas through structured dialogue.
 ---
 
-
 # Discovery
 
 <background_information>
+
 - **Success Criteria**:
   - Correct action path or work decomposition identified based on existing project state
   - User's intent clarified through questions, not assumptions
   - Output is an actionable next step (not just a description)
-</background_information>
+    </background_information>
 
 <instructions>
 
@@ -31,24 +31,29 @@ This step should consume minimal context. If `specs/` is empty and no steering e
 Based on the user's request and the metadata from Step 1, determine which path applies:
 
 **Path A: Existing spec covers this**
+
 - The request is an extension, enhancement, or fix within an existing spec's domain
 - Every meaningful part of the request fits that same spec boundary
 - Any remaining small follow-up work can be handled directly without creating a new spec
 - Skip remaining steps
 
 **Path B: No spec needed**
+
 - The request is a bug fix, config change, simple refactor, or trivial addition
 - No meaningful part of the request needs a new or updated spec boundary
 - The request does not need to update an existing spec either
 - Skip remaining steps
 
 **Path C: New single-scope feature**
+
 - The request is new, doesn't overlap with existing specs, and fits in one spec
 
 **Path D: Multi-scope decomposition needed**
+
 - The request spans multiple domains or would produce 20+ tasks in a single spec
 
 **Path E: Mixed decomposition**
+
 - The request contains a mix of: existing spec extensions, one or more new spec candidates, and optional direct-implementation work
 - Use this path only when at least one genuinely new spec boundary is needed
 
@@ -60,10 +65,12 @@ For Path A/B, recommend the next action and stop.
 **Only for Path C, D, and E.** Now load the context needed for discovery.
 
 **In main context** (essential for dialogue with user):
+
 - **Steering documents**: Read product.md and tech.md (if they exist) for project goals, constraints, and tech stack
 - **Relevant specs**: If the request is adjacent to an existing spec, read that spec's requirements.md to understand boundaries and avoid overlap
 
 **Delegate to sub-agent** (keeps exploration out of main context):
+
 - **Codebase exploration**: Spawn a sub-agent to explore the codebase and return a structured summary. Ask it to summarize: (1) tech stack and frameworks, (2) directory structure and key modules, (3) patterns and conventions used, (4) areas relevant to the user's request. The sub-agent returns findings under 200 lines.
 - For Path D/E, also ask the sub-agent to identify natural domain boundaries, existing module separation, and which areas look like existing-spec extensions vs new boundaries.
 - Skip sub-agent dispatch for small/obvious requests where the top-level directory listing from Step 1 is sufficient.
@@ -90,6 +97,7 @@ The goal is NOT to assign final owners yet. The goal is to discover the cleanest
 Propose **2-3 concrete approaches** with trade-offs:
 
 For each approach:
+
 - **Approach name**: One-line summary
 - **How it works**: 2-3 sentences on the technical approach
 - **Pros**: What makes this approach good
@@ -165,6 +173,7 @@ Write `.kiro/specs/<feature-name>/brief.md` to disk with this structure:
 **For Path D (multi-spec decomposition)**:
 
 Write these to disk:
+
 - `.kiro/steering/roadmap.md`
 - `.kiro/specs/<feature>/brief.md` for every feature listed under `## Specs (dependency order)`
 
@@ -219,6 +228,7 @@ Use the same roadmap structure as Path D, plus these additional sections:
 ```
 
 Path E rules:
+
 - Keep `## Specs (dependency order)` reserved for **new specs only** so `/kiro-spec-batch` can still parse it unchanged
 - Record existing-spec extensions under `## Existing Spec Updates`
 - Record true no-spec work under `## Direct Implementation Candidates`
@@ -250,11 +260,13 @@ If the decomposition contains only existing-spec updates plus direct implementat
 </instructions>
 
 ## Critical Constraints
+
 - **Files on disk are the source of continuity**: For Path C/D/E, write brief.md and roadmap.md to disk as needed before suggesting the next command. Do NOT leave discovery results only in conversation text.
 
 ## Safety & Fallback
 
 **Roadmap Already Exists (re-entry)**:
+
 - Read roadmap.md to restore project context before asking questions
 - Determine next spec based on completed specs' status
 - Write brief.md for the next spec only (just-in-time)

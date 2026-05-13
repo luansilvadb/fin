@@ -35,7 +35,7 @@ export class SupabaseBillAdapter implements BillPort {
 
     if (error) throw new Error(`Error fetching recurring expenses: ${error.message}`);
 
-    return data.map(this.mapRecurringExpense);
+    return data.map((row: RecurringExpenseRow) => this.mapRecurringExpense(row));
   }
 
   async createRecurringExpense(expense: Omit<RecurringExpense, 'id'>): Promise<RecurringExpense> {
@@ -46,7 +46,7 @@ export class SupabaseBillAdapter implements BillPort {
         name: expense.name,
         estimated_val: expense.estimatedVal,
         due_day: expense.dueDay,
-        archived: expense.archived
+        archived: expense.archived,
       })
       .select()
       .single();
@@ -63,7 +63,7 @@ export class SupabaseBillAdapter implements BillPort {
         name: expense.name,
         estimated_val: expense.estimatedVal,
         due_day: expense.dueDay,
-        archived: expense.archived
+        archived: expense.archived,
       })
       .eq('id', expense.id)
       .select()
@@ -93,7 +93,7 @@ export class SupabaseBillAdapter implements BillPort {
 
     if (error) throw new Error(`Error fetching monthly bills: ${error.message}`);
 
-    return data.map(this.mapMonthlyBill);
+    return data.map((row: MonthlyBillRow) => this.mapMonthlyBill(row));
   }
 
   async createMonthlyBill(bill: Omit<MonthlyBill, 'id'>): Promise<MonthlyBill> {
@@ -106,7 +106,7 @@ export class SupabaseBillAdapter implements BillPort {
         actual_val: bill.actualVal,
         paid_by: bill.paidBy,
         paid_at: bill.paidAt,
-        status: bill.status
+        status: bill.status,
       })
       .select()
       .single();
@@ -123,7 +123,7 @@ export class SupabaseBillAdapter implements BillPort {
         actual_val: bill.actualVal,
         paid_by: bill.paidBy,
         paid_at: bill.paidAt,
-        status: bill.status
+        status: bill.status,
       })
       .eq('id', bill.id)
       .select()
@@ -141,7 +141,7 @@ export class SupabaseBillAdapter implements BillPort {
         paid_by: memberId,
         paid_at: new Date().toISOString(),
         actual_val: actualVal,
-        status: 'PAID'
+        status: 'PAID',
       })
       .eq('id', billId)
       .select()
@@ -159,20 +159,21 @@ export class SupabaseBillAdapter implements BillPort {
       name: row.name,
       estimatedVal: row.estimated_val,
       dueDay: row.due_day,
-      archived: row.archived
+      archived: row.archived,
     };
   }
 
   private mapMonthlyBill(row: MonthlyBillRow): MonthlyBill {
-    return {
+    const bill: MonthlyBill = {
       id: row.id,
       expenseId: row.expense_id,
       month: row.month,
       year: row.year,
       actualVal: row.actual_val,
-      paidBy: row.paid_by,
-      paidAt: row.paid_at ? new Date(row.paid_at) : undefined,
-      status: row.status as BillStatus
+      status: row.status as BillStatus,
     };
+    if (row.paid_by) bill.paidBy = row.paid_by;
+    if (row.paid_at) bill.paidAt = new Date(row.paid_at);
+    return bill;
   }
 }

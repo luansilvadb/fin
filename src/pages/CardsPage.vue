@@ -1,21 +1,17 @@
 <template>
-  <q-page class="q-pa-md bg-black ">
+  <q-page class="q-pa-md">
     <!-- Header -->
     <div class="row items-center q-mb-xl">
       <div class="col">
-        <h1 class="text-h3 text-weight-bold q-ma-none gradient-text">
-          Cartões Compartilhados
-        </h1>
-        <p class="text-grey-5 q-mt-sm">
-          Gerencie gastos variáveis e transparência de uso.
-        </p>
+        <h1 class="text-h3 text-weight-bold q-ma-none text-primary">Cartões Compartilhados</h1>
+        <p class="text-grey-6 q-mt-sm">Gerencie gastos variáveis e transparência de uso.</p>
       </div>
       <div class="col-auto">
         <q-btn
           color="primary"
           icon="add"
           label="Novo Cartão"
-          class="border-radius-md"
+          unelevated
           @click="showCardDialog = true"
         />
       </div>
@@ -23,20 +19,14 @@
 
     <!-- Cards List -->
     <div class="row q-col-gutter-lg">
-      <div
-        v-for="card in cardStore.cards"
-        :key="card.id"
-        class="col-12 col-md-6 col-lg-4"
-      >
-        <q-card bordered class=" border-radius-lg ">
+      <div v-for="card in cardStore.cards" :key="card.id" class="col-12 col-md-6 col-lg-4">
+        <q-card>
           <q-card-section>
             <div class="row items-center no-wrap">
               <q-icon name="credit_card" color="primary" size="md" />
               <div class="q-ml-md">
                 <div class="text-h6 text-weight-bold">{{ card.name }}</div>
-                <div class="text-caption text-grey-5">
-                  Dono: {{ getMemberName(card.holderId) }}
-                </div>
+                <div class="text-caption text-grey-5">Dono: {{ getMemberName(card.holderId) }}</div>
               </div>
               <q-space />
               <q-btn
@@ -54,9 +44,7 @@
             <q-separator class="q-my-md" />
 
             <!-- Member Usage Summary -->
-            <div class="text-subtitle2 q-mb-sm text-grey-5 uppercase-tracking">
-              Uso neste Mês
-            </div>
+            <div class="text-subtitle2 q-mb-sm text-grey-5 uppercase-tracking">Uso neste Mês</div>
             <div
               v-for="(amount, memberId) in memberUsage[card.id]"
               :key="memberId"
@@ -68,9 +56,7 @@
               </div>
             </div>
             <div
-              v-if="
-                Object.keys(memberUsage[card.id] || {}).length === 0
-              "
+              v-if="Object.keys(memberUsage[card.id] || {}).length === 0"
               class="text-caption text-grey-6 italic"
             >
               Nenhum gasto este mês.
@@ -86,18 +72,16 @@
       <q-table
         :rows="cardStore.transactions"
         :columns="columns"
-        row-key="id" flat
+        row-key="id"
+        flat
         bordered
-        class=" border-radius-lg"
         :loading="cardStore.loading"
         no-data-label="Nenhuma transação encontrada para este mês."
       >
         <template v-slot:body-cell-memberId="props">
           <q-td :props="props">
             <q-badge :color="props.value ? 'primary' : 'secondary'">
-              {{
-                props.value ? getMemberName(props.value) : '🏠 Compartilhado'
-              }}
+              {{ props.value ? getMemberName(props.value) : '🏠 Compartilhado' }}
             </q-badge>
           </q-td>
         </template>
@@ -133,7 +117,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, reactive, watch } from 'vue';
+import { ref, onMounted, reactive } from 'vue';
 import { useCardStore } from 'src/stores/card-store';
 import { useHouseholdStore } from 'src/stores/household-store';
 import { useQuasar, date } from 'quasar';
@@ -166,7 +150,7 @@ const columns = [
   {
     name: 'card',
     label: 'Cartão',
-    field: (row: any) =>
+    field: (row: { cardId: string }) =>
       cardStore.cards.find((c) => c.id === row.cardId)?.name || 'Desconhecido',
     align: 'left' as const,
   },
@@ -207,7 +191,7 @@ async function calculateAllUsages() {
       m,
       y,
       householdStore.members,
-      householdStore.currentHousehold?.splitMode as any,
+      householdStore.currentHousehold?.splitMode,
     );
   }
 }
@@ -233,39 +217,30 @@ async function onDataChange() {
   await loadAll();
 }
 
-async function deleteTransaction(id: string) {
+function deleteTransaction(id: string) {
   $q.dialog({
     title: 'Confirmar Exclusão',
     message: 'Deseja realmente excluir esta transação?',
     cancel: true,
-    persistent: true, : true,
-  }).onOk(async () => {
-    try {
-      await cardStore.deleteTransaction(id);
-      await calculateAllUsages();
-      $q.notify({ type: 'positive', message: 'Transação excluída' });
-    } catch (err) {
-      $q.notify({ type: 'negative', message: 'Erro ao excluir' });
-    }
+    persistent: true,
+  }).onOk(() => {
+    void (async () => {
+      try {
+        await cardStore.deleteTransaction(id);
+        await calculateAllUsages();
+        $q.notify({ type: 'positive', message: 'Transação excluída' });
+      } catch (_err) {
+        $q.notify({ type: 'negative', message: 'Erro ao excluir' });
+      }
+    })();
   });
 }
 </script>
 
 <style scoped>
-.gradient-text {
-  background: linear-gradient(45deg, #fff 30%, #666 90%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 .uppercase-tracking {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.7rem;
-}
-.border-radius-lg {
-  border-radius: 16px;
-}
-.border-radius-md {
-  border-radius: 8px;
 }
 </style>

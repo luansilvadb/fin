@@ -1,15 +1,13 @@
 <template>
-  <q-page class="q-pa-lg ">
-    <div class="max-width-container">
+  <q-page class="q-pa-lg">
+    <div>
       <div class="row items-center justify-between q-mb-xl">
-        <h2 class="text-h4 text-weight-bold q-my-none text-primary">
-          Contas do Mês
-        </h2>
-        <q-btn 
-          outline 
-          color="primary" 
-          icon="settings" 
-          label="Gerenciar Recorrentes" 
+        <h2 class="text-h4 text-weight-bold q-my-none text-primary">Contas do Mês</h2>
+        <q-btn
+          outline
+          color="primary"
+          icon="settings"
+          label="Gerenciar Recorrentes"
           @click="showRecurringDialog = true"
         />
       </div>
@@ -18,20 +16,19 @@
         <q-spinner-dots size="40px" color="primary" />
       </div>
 
-      <div v-else-if="monthlyBills.length === 0" class="flex flex-center column q-pa-xl text-grey-6">
+      <div
+        v-else-if="monthlyBills.length === 0"
+        class="flex flex-center column q-pa-xl text-grey-6"
+      >
         <q-icon name="receipt_long" size="64px" class="q-mb-md" />
         <div class="text-h6">Nenhuma conta para este mês</div>
         <div class="text-body2">Cadastre despesas recorrentes para começar</div>
       </div>
 
       <div v-else class="row q-col-gutter-md">
-        <div 
-          v-for="bill in monthlyBills" 
-          :key="bill.id" 
-          class="col-12 col-sm-6 col-md-4"
-        >
-          <BillCard 
-            :bill="bill" 
+        <div v-for="bill in monthlyBills" :key="bill.id" class="col-12 col-sm-6 col-md-4">
+          <BillCard
+            :bill="bill"
             :expense-name="getExpenseName(bill.expenseId)"
             :due-day="getDueDay(bill.expenseId)"
             @pay="onPayBill"
@@ -63,7 +60,7 @@
           <div class="text-h6">Editar Valor Estimado</div>
         </q-card-section>
         <q-card-section class="q-pt-none">
-          <q-input v-model.number="editValueData" type="number" filled prefix="R$" />
+          <q-input v-model.number="editValueData" type="number" outlined prefix="R$" />
         </q-card-section>
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="primary" v-close-popup />
@@ -98,12 +95,12 @@ const showEditValueDialog = ref(false);
 const selectedBill = ref<MonthlyBill | null>(null);
 const editValueData = ref(0);
 
-const memberOptions = computed(() => 
-  householdStore.members.map(m => ({ label: m.userId, value: m.id }))
+const memberOptions = computed(() =>
+  householdStore.members.map((m) => ({ label: m.userId, value: m.id })),
 );
 
-const currentMemberId = computed(() => 
-  householdStore.members.find(m => m.userId === authStore.user?.id)?.id || ''
+const currentMemberId = computed(
+  () => householdStore.members.find((m) => m.userId === authStore.user?.id)?.id || '',
 );
 
 onMounted(async () => {
@@ -111,36 +108,36 @@ onMounted(async () => {
     const today = new Date();
     await billStore.loadRecurringExpenses(householdStore.currentHousehold.id);
     await billStore.loadMonthlyBills(
-      householdStore.currentHousehold.id, 
-      today.getMonth() + 1, 
-      today.getFullYear()
+      householdStore.currentHousehold.id,
+      today.getMonth() + 1,
+      today.getFullYear(),
     );
   }
 });
 
 const getExpenseName = (id: string) => {
-  const exp = recurringExpenses.value.find(e => e.id === id);
+  const exp = recurringExpenses.value.find((e) => e.id === id);
   return exp ? exp.name : 'Desconhecido';
 };
 
 const getDueDay = (id: string) => {
-  const exp = recurringExpenses.value.find(e => e.id === id);
+  const exp = recurringExpenses.value.find((e) => e.id === id);
   return exp ? exp.dueDay : 1;
 };
 
-const onCreateExpense = async (data: { name: string, estimatedVal: number, dueDay: number }) => {
+const onCreateExpense = async (data: { name: string; estimatedVal: number; dueDay: number }) => {
   if (!householdStore.currentHousehold) return;
   await billStore.createRecurringExpense(
     householdStore.currentHousehold.id,
     data.name,
     data.estimatedVal,
-    data.dueDay
+    data.dueDay,
   );
   const today = new Date();
   await billStore.loadMonthlyBills(
-    householdStore.currentHousehold.id, 
-    today.getMonth() + 1, 
-    today.getFullYear()
+    householdStore.currentHousehold.id,
+    today.getMonth() + 1,
+    today.getFullYear(),
   );
 };
 
@@ -154,13 +151,9 @@ const onPayBill = (bill: MonthlyBill) => {
   showPaymentDialog.value = true;
 };
 
-const onConfirmPayment = async (data: { memberId: string, actualVal: number }) => {
+const onConfirmPayment = async (data: { memberId: string; actualVal: number }) => {
   if (!selectedBill.value) return;
-  await billStore.registerPayment(
-    selectedBill.value.id,
-    data.memberId,
-    data.actualVal
-  );
+  await billStore.registerPayment(selectedBill.value.id, data.memberId, data.actualVal);
   showPaymentDialog.value = false;
 };
 
@@ -178,8 +171,4 @@ const saveNewValue = async () => {
 </script>
 
 <style scoped>
-.max-width-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
 </style>

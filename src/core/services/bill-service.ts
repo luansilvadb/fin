@@ -9,9 +9,7 @@ export class BillService {
     const recurring = await this.adapter.getRecurringExpenses(householdId);
     const existingBills = await this.adapter.getMonthlyBills(householdId, month, year);
 
-    const billsToCreate = recurring.filter(r => 
-      !existingBills.some(b => b.expenseId === r.id)
-    );
+    const billsToCreate = recurring.filter((r) => !existingBills.some((b) => b.expenseId === r.id));
 
     for (const expense of billsToCreate) {
       await this.adapter.createMonthlyBill({
@@ -19,7 +17,7 @@ export class BillService {
         month,
         year,
         actualVal: expense.estimatedVal,
-        status: 'PENDING'
+        status: 'PENDING',
       });
     }
 
@@ -27,7 +25,7 @@ export class BillService {
     if (billsToCreate.length > 0) {
       return this.adapter.getMonthlyBills(householdId, month, year);
     }
-    
+
     return existingBills;
   }
 
@@ -35,10 +33,12 @@ export class BillService {
     return this.adapter.getRecurringExpenses(householdId);
   }
 
-  async createRecurringExpense(expense: Omit<RecurringExpense, 'id' | 'archived'>): Promise<RecurringExpense> {
+  async createRecurringExpense(
+    expense: Omit<RecurringExpense, 'id' | 'archived'>,
+  ): Promise<RecurringExpense> {
     return this.adapter.createRecurringExpense({
       ...expense,
-      archived: false
+      archived: false,
     });
   }
 
@@ -53,7 +53,7 @@ export class BillService {
   async updateBillValue(bill: MonthlyBill, actualVal: number): Promise<MonthlyBill> {
     return this.adapter.updateMonthlyBill({
       ...bill,
-      actualVal
+      actualVal,
     });
   }
 

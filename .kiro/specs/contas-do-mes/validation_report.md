@@ -1,4 +1,5 @@
 ## Validation Report
+
 - DECISION: GO
 - MECHANICAL_RESULTS:
   - Tests: PASS (vitest run src/core/services/bill-service.spec.ts src/stores/bill-store.spec.ts, exit 0)

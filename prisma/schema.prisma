@@ -25,6 +25,7 @@ model Member {
   userId       String    @unique @map("user_id")
   householdId  String    @map("household_id")
   role         String    // 'ADMIN' | 'MEMBER'
+  displayName  String?   @map("display_name")
   percentage   Float?    // Only for 'PERCENTAGE' mode
   household    Household @relation(fields: [householdId], references: [id])
 
@@ -56,4 +57,39 @@ model MonthlyBill {
   expense      RecurringExpense @relation(fields: [expenseId], references: [id])
 
   @@map("monthly_bills")
+}
+
+model Settlement {
+  id           String   @id @default(uuid())
+  householdId  String   @map("household_id")
+  fromMemberId String   @map("from_member_id")
+  toMemberId   String   @map("to_member_id")
+  amount       Float
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("settlements")
+}
+model CreditCard {
+  id           String            @id @default(uuid())
+  householdId  String            @map("household_id")
+  holderId     String            @map("holder_id") // Member.id
+  name         String
+  transactions CardTransaction[]
+
+  @@map("credit_cards")
+}
+
+model CardTransaction {
+  id           String      @id @default(uuid())
+  cardId       String      @map("card_id")
+  memberId     String?     @map("member_id") // Beneficiário (null = household)
+  amount       Float
+  description  String
+  category     String
+  date         DateTime
+  createdAt    DateTime    @default(now()) @map("created_at")
+  
+  card         CreditCard  @relation(fields: [cardId], references: [id])
+
+  @@map("card_transactions")
 }

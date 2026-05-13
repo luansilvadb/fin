@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/unbound-method */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { HouseholdService } from './household-service';
-import { HouseholdPort } from '../ports/household-port';
+import type { HouseholdPort } from '../ports/household-port';
 
 describe('HouseholdService', () => {
   let service: HouseholdService;
@@ -13,6 +14,7 @@ describe('HouseholdService', () => {
       getMembers: vi.fn(),
       getInviteCode: vi.fn(),
       getHouseholdByUserId: vi.fn(),
+      getById: vi.fn(),
     };
     service = new HouseholdService(mockAdapter);
   });
@@ -27,7 +29,9 @@ describe('HouseholdService', () => {
   });
 
   it('should throw error if name is empty', async () => {
-    await expect(service.createHousehold('', 'u1', 'EQUAL')).rejects.toThrow('Household name cannot be empty');
+    await expect(service.createHousehold('', 'u1', 'EQUAL')).rejects.toThrow(
+      'Household name cannot be empty',
+    );
   });
 
   it('should join by code', async () => {

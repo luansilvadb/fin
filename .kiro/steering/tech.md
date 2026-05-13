@@ -20,23 +20,28 @@
 ## Development Standards
 
 ### Type Safety
+
 - Uso obrigatório de interfaces/types para todos os modelos de domínio.
 - Proibido o uso de `any` sem justificativa crítica.
 
 ### Code Quality
+
 - **Lints**: ESLint + Prettier seguindo as regras padrão do Quasar.
 - **Naming**: PascalCase para componentes, camelCase para funções e variáveis.
 
 ### Testing
+
 - **Vitest**: Testes unitários para lógica de negócio no `core/`.
 
 ## Development Environment
 
 ### Required Tools
+
 - Node.js 18+
 - Supabase CLI (para desenvolvimento local de funções e RLS)
 
 ### Common Commands
+
 ```bash
 # Instalar dependências
 npm install
@@ -58,4 +63,5 @@ npx prisma generate
 - **D3: Foco no Mês Atual**: O sistema opera sem histórico ou acumulado no MVP para reduzir complexidade e acelerar o time-to-market.
 
 ---
+
 _Stack focada em produtividade (Supabase) e robustez (Hexagonal + TS)._

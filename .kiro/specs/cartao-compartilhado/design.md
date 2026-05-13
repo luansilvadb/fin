@@ -1,83 +1,145 @@
 # Design Document: cartao-compartilhado
 
 ## Overview
-Este módulo permite o rastreio de gastos variáveis realizados em cartões de crédito pessoais que são usados para despesas domésticas. Ele garante que o titular do cartão saiba exatamente quanto deve ser reembolsado.
+
+Este módulo permite o rastreamento de gastos realizados em cartões de crédito pessoais que são usados para despesas da casa. Ele resolve o problema de opacidade sobre "quem gastou o quê" no cartão de outra pessoa, garantindo que o valor seja corretamente atribuído ao beneficiário no acerto final.
 
 ### Goals
-- Registro rápido de transações.
-- Atribuição clara de quem gastou o quê.
-- Resumo de uso por cartão.
+
+- Registro centralizado de cartões e seus respectivos donos.
+- Lançamento de transações com atribuição individual ou compartilhada.
+- Resumo de gastos por membro para cada cartão.
+- Integração transparente com o cálculo de saldo devedor.
 
 ### Non-Goals
-- Conciliação bancária automática (P1).
-- Gestão de limites de crédito (P1).
-- Edição de transações (P2).
+
+- Integração bancária automática (Open Banking) - P2.
+- Gestão de limites de crédito.
+- Pagamento de faturas (gerenciado como despesa recorrente no módulo `contas-do-mes`).
 
 ## Boundary Commitments
 
 ### This Spec Owns
-- Cadastro de Cartões.
-- Registro de Transações de Cartão.
-- Atribuição de gastos a Membros ou ao Lar.
+
+- Ciclo de vida de `CreditCard` e `CardTransaction`.
+- Lógica de atribuição de gastos (quem se beneficiou da compra).
+- Visualização de extrato mensal de cartões.
 
 ### Out of Boundary
-- Lógica de contas fixas (spec `contas-do-mes`).
-- Liquidação de dívidas (spec `saldo-devedor`).
+
+- Registro de desembolso para pagamento da fatura (Módulo `contas-do-mes`).
+- Cálculo final de saldo (Módulo `saldo-devedor`), embora forneça os dados necessários.
 
 ### Allowed Dependencies
-- `gestao-do-lar` (membros).
+
+- `gestao-do-lar` (contexto de membros e lar).
 
 ## Architecture
 
 ### Architecture Pattern & Boundary Map
+
 ```mermaid
-graph LR
-    Card[Shared Card] -->|Contains| Trans[Transaction]
-    Trans -->|Attributed to| Member[Member/Household]
+graph TD
+    UI[CardsPage] --> Store[CardStore]
+    Store --> Service[CardService]
+    Service --> Port[CardPort]
+    Port --> Adapter[SupabaseCardAdapter]
+
+    Balance[BalanceService] -->|Consumes| Service
 ```
 
 ## File Structure Plan
 
 ### Directory Structure
-- `src/core/models/Card.ts`
-- `src/core/models/Transaction.ts`
-- `src/core/services/CardService.ts`
-- `src/adapters/supabase/SupabaseCardAdapter.ts`
-- `src/stores/card-store.ts`
-- `src/pages/CardsPage.vue`
-- `src/components/LogTransactionDialog.vue`
+
+- `src/core/models/credit-card.ts` - Modelo do cartão.
+- `src/core/models/card-transaction.ts` - Modelo da transação.
+- `src/core/ports/card-port.ts` - Interface de persistência.
+- `src/core/services/card-service.ts` - Lógica de negócio e agregação.
+- `src/adapters/supabase/supabase-card-adapter.ts` - Implementação Supabase.
+- `src/stores/card-store.ts` - Estado global dos cartões.
+- `src/pages/CardsPage.vue` - Interface principal de gestão.
+- `src/components/TransactionDialog.vue` - Modal de cadastro de transação.
+- `src/components/CardDialog.vue` - Modal de cadastro de cartão.
+
+### Modified Files
+
+- `prisma/schema.prisma` - Adição das tabelas `CreditCard` e `CardTransaction`.
+- `src/core/services/balance-service.ts` - Integração para ler gastos de cartão no cálculo de saldo.
+- `src/stores/balance-store.ts` - Instanciação do novo adapter/serviço.
 
 ## Data Models
 
 ### Physical Model (Prisma)
+
 ```prisma
-model SharedCard {
-  id           String   @id @default(uuid())
-  householdId  String
+model CreditCard {
+  id           String            @id @default(uuid())
+  householdId  String            @map("household_id")
+  holderId     String            @map("holder_id") // Member.id
   name         String
-  ownerId      String   // MemberId of the holder
   transactions CardTransaction[]
+
+  @@map("credit_cards")
 }
 
 model CardTransaction {
-  id           String   @id @default(uuid())
-  cardId       String
+  id           String      @id @default(uuid())
+  cardId       String      @map("card_id")
+  memberId     String?     @map("member_id") // Beneficiário (null = household)
   amount       Float
   description  String
-  categoryId   String
-  attributedTo String   // MemberId or 'HOUSEHOLD'
-  createdAt    DateTime @default(now())
+  category     String
+  date         DateTime
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  card         CreditCard  @relation(fields: [cardId], references: [id])
+
+  @@map("card_transactions")
+}
+```
+
+## Components and Interfaces
+
+### Core Layer
+
+#### CardService
+
+| Field        | Detail                          |
+| ------------ | ------------------------------- |
+| Intent       | Orquestrar transações e cartões |
+| Requirements | 1.1, 2.1, 3.2                   |
+
+**Service Interface**
+
+```typescript
+interface CardService {
+  getCards(householdId: string): Promise<CreditCard[]>;
+  getTransactions(householdId: string, month: number, year: number): Promise<CardTransaction[]>;
+  registerTransaction(
+    transaction: Omit<CardTransaction, 'id' | 'createdAt'>,
+  ): Promise<CardTransaction>;
+  getMemberUsage(cardId: string, month: number, year: number): Promise<Record<string, number>>;
 }
 ```
 
 ## Requirements Traceability
 
-| Requirement | Summary | Components |
-|-------------|---------|------------|
-| 1.1 | Card CRUD | CardService, CardsPage |
-| 2.1 | Log Transaction | CardService, LogTransactionDialog |
-| 3.2 | Member Usage | CardStore, MemberUsageSummary |
+| Requirement | Summary          | Components                               |
+| ----------- | ---------------- | ---------------------------------------- |
+| 1.1         | Register cards   | CardsPage, CardDialog                    |
+| 1.2         | Identify owner   | CreditCard Model, CardDialog             |
+| 2.1         | Log transactions | TransactionDialog, CardService           |
+| 2.2         | Capture details  | CardTransaction Model, TransactionDialog |
+| 2.3         | Default shared   | CardService, TransactionDialog           |
+| 3.1         | Monthly list     | CardsPage                                |
+| 3.2         | Usage summary    | CardService, CardsPage                   |
 
 ## Testing Strategy
-- **Unit**: Validar soma de gastos por membro.
-- **Integration**: Garantir que transações de um cartão não apareçam em outro lar.
+
+- **Unit Tests**:
+  - `CardService.getMemberUsage`: Validar se a soma por membro está correta, incluindo a divisão proporcional das transações compartilhadas.
+  - `BalanceService` (atualização): Validar se o gasto no cartão de terceiros aumenta a responsabilidade de um membro e o crédito de outro.
+- **UI Tests**:
+  - Fluxo de criação de transação com seleção de beneficiário.
+  - Alternância de filtros por cartão na `CardsPage`.

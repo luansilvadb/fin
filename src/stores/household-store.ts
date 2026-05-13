@@ -30,8 +30,8 @@ export const useHouseholdStore = defineStore('household', {
         if (household) {
           await this.loadMembers();
         }
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
       } finally {
         this.loading = false;
       }
@@ -41,8 +41,8 @@ export const useHouseholdStore = defineStore('household', {
       if (!this.currentHousehold) return;
       try {
         this.members = await householdService.getMembers(this.currentHousehold.id);
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
       }
     },
 
@@ -52,8 +52,8 @@ export const useHouseholdStore = defineStore('household', {
       try {
         this.currentHousehold = await householdService.createHousehold(name, userId, splitMode);
         await this.loadMembers();
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
         throw err;
       } finally {
         this.loading = false;
@@ -66,8 +66,8 @@ export const useHouseholdStore = defineStore('household', {
       try {
         this.currentHousehold = await householdService.joinByCode(inviteCode, userId);
         await this.loadMembers();
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
         throw err;
       } finally {
         this.loading = false;

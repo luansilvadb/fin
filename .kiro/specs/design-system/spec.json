@@ -1,0 +1,22 @@
+{
+  "feature_name": "design-system",
+  "created_at": "2026-05-13T00:48:03-03:00",
+  "updated_at": "2026-05-13T01:30:00-03:00",
+  "language": "pt-BR",
+  "phase": "implementation-completed",
+  "approvals": {
+    "requirements": {
+      "generated": true,
+      "approved": true
+    },
+    "design": {
+      "generated": true,
+      "approved": true
+    },
+    "tasks": {
+      "generated": true,
+      "approved": true
+    }
+  },
+  "ready_for_implementation": true
+}

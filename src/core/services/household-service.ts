@@ -1,11 +1,15 @@
-import { HouseholdPort } from '../ports/household-port';
-import { Household } from '../models/household';
-import { Member } from '../models/member';
+import type { HouseholdPort } from '../ports/household-port';
+import type { Household } from '../models/household';
+import type { Member } from '../models/member';
 
 export class HouseholdService {
   constructor(private adapter: HouseholdPort) {}
 
-  async createHousehold(name: string, userId: string, splitMode: 'EQUAL' | 'PERCENTAGE'): Promise<Household> {
+  async createHousehold(
+    name: string,
+    userId: string,
+    splitMode: 'EQUAL' | 'PERCENTAGE',
+  ): Promise<Household> {
     if (!name.trim()) throw new Error('Household name cannot be empty');
     return this.adapter.create(name, userId, splitMode);
   }

@@ -41,7 +41,12 @@ export const useBillStore = defineStore('bill', {
       }
     },
 
-    async createRecurringExpense(householdId: string, name: string, estimatedVal: number, dueDay: number) {
+    async createRecurringExpense(
+      householdId: string,
+      name: string,
+      estimatedVal: number,
+      dueDay: number,
+    ) {
       this.loading = true;
       this.error = null;
       try {
@@ -49,7 +54,7 @@ export const useBillStore = defineStore('bill', {
           householdId,
           name,
           estimatedVal,
-          dueDay
+          dueDay,
         });
         this.recurringExpenses.push(newExpense);
       } catch (err: unknown) {
@@ -64,7 +69,7 @@ export const useBillStore = defineStore('bill', {
       this.error = null;
       try {
         const updatedBill = await billService.registerPayment(billId, memberId, actualVal);
-        const index = this.monthlyBills.findIndex(b => b.id === billId);
+        const index = this.monthlyBills.findIndex((b) => b.id === billId);
         if (index !== -1) {
           this.monthlyBills[index] = updatedBill;
         }
@@ -78,7 +83,7 @@ export const useBillStore = defineStore('bill', {
       this.error = null;
       try {
         const updatedBill = await billService.updateBillValue(bill, actualVal);
-        const index = this.monthlyBills.findIndex(b => b.id === bill.id);
+        const index = this.monthlyBills.findIndex((b) => b.id === bill.id);
         if (index !== -1) {
           this.monthlyBills[index] = updatedBill;
         }
@@ -86,6 +91,20 @@ export const useBillStore = defineStore('bill', {
         this.error = err instanceof Error ? err.message : String(err);
         throw err;
       }
-    }
-  }
+    },
+
+    async archiveRecurringExpense(id: string) {
+      this.loading = true;
+      this.error = null;
+      try {
+        await billService.archiveRecurringExpense(id);
+        this.recurringExpenses = this.recurringExpenses.filter((e) => e.id !== id);
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
+        throw err;
+      } finally {
+        this.loading = false;
+      }
+    },
+  },
 });

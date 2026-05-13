@@ -19,4 +19,5 @@ DIVI é um SaaS focado na governança financeira de lares compartilhados (famíl
 DIVI substitui planilhas manuais e conversas informais por uma "walking skeleton" financeira focada no **mês atual**, garantindo que a confiança seja mantida através de dados em vez de memória.
 
 ---
-_Focado em governança doméstica e transparência absoluta._
+
+_Focado em governança doméstica com a estética 'Family' (light, playful e transparente)._

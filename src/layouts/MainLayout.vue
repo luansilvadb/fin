@@ -1,12 +1,10 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
+    <q-header>
       <q-toolbar>
         <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
-
-        <div>Quasar v{{ $q.version }}</div>
+        <q-toolbar-title class="text-weight-bold"> DIVI </q-toolbar-title>
       </q-toolbar>
     </q-header>
 
@@ -67,7 +65,7 @@ async function checkHousehold() {
   if (authStore.isAuthenticated && !householdStore.hasHousehold) {
     await householdStore.loadHousehold(authStore.user!.id);
     if (!householdStore.hasHousehold && route.path !== '/onboarding') {
-      router.push('/onboarding');
+      await router.push('/onboarding');
     }
   }
 }
@@ -81,7 +79,6 @@ watch(
   () => authStore.isAuthenticated,
   async (isAuth) => {
     if (isAuth) await checkHousehold();
-  }
+  },
 );
-
 </script>

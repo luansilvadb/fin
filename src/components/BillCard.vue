@@ -1,17 +1,17 @@
 <template>
-  <q-card bordered class="bill-card border-radius-lg q-mb-md">
+  <q-card class="bill-card q-mb-md">
     <q-card-section>
       <div class="row items-center justify-between no-wrap">
         <div class="column">
           <div class="text-overline text-grey-5">{{ expenseName }}</div>
           <div class="text-h6 text-weight-bold">{{ formatCurrency(bill.actualVal) }}</div>
         </div>
-        
-        <q-badge 
-          :color="statusColor" 
-          :label="statusLabel" 
-          class="q-pa-sm text-weight-bold" 
-          rounded 
+
+        <q-badge
+          :color="statusColor"
+          :label="statusLabel"
+          class="q-pa-sm text-weight-bold"
+          rounded
         />
       </div>
 
@@ -29,18 +29,18 @@
     <q-separator />
 
     <q-card-actions align="right" class="q-px-md">
-      <q-btn 
-        flat 
-        color="grey-4" 
-        label="Editar Valor" 
+      <q-btn
+        flat
+        color="grey-4"
+        label="Editar Valor"
         size="sm"
         @click="$emit('edit-value', bill)"
       />
-      <q-btn 
+      <q-btn
         v-if="bill.status === 'PENDING'"
-        unelevated 
-        color="primary" 
-        label="Registrar Pagamento" 
+        unelevated
+        color="primary"
+        label="Registrar Pagamento"
         class="text-weight-bold"
         @click="$emit('pay', bill)"
       />

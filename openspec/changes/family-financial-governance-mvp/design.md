@@ -7,6 +7,7 @@ Não existe codebase anterior. Arquitetura hexagonal (ports & adapters) com Quas
 ## Goals / Non-Goals
 
 **Goals:**
+
 - MVP funcional com: contas do mês, rastreio de cartão, saldo devedor e acertos
 - Multi-tenant via PostgreSQL RLS
 - PWA instalável
@@ -15,6 +16,7 @@ Não existe codebase anterior. Arquitetura hexagonal (ports & adapters) com Quas
 - Interface pt-BR
 
 **Non-Goals:**
+
 - Google OAuth (P1)
 - Upload de comprovantes (P1)
 - Navegação entre meses / histórico (P1)
@@ -32,39 +34,46 @@ Não existe codebase anterior. Arquitetura hexagonal (ports & adapters) com Quas
 ## Decisions
 
 ### D1: Quasar Framework (SPA + PWA)
+
 **Escolha:** Quasar v2 com Vue 3 Composition API, Vite, modo PWA.
 **Rationale:** 70+ componentes mobile-first, PWA nativo, caminho futuro para nativo via Capacitor.
 
 ### D2: Supabase como Backend Completo
+
 **Escolha:** Supabase para Auth, PostgREST, Real-time e Storage. Sem servidor customizado.
 **Rationale:** CRUD-dominante — PostgREST com RLS é superior a hand-writing endpoints para dev solo.
 
 ### D3: Prisma Dev-Only
+
 **Escolha:** Schema, migrations e geração de types. Não roda em runtime.
 **Rationale:** Source of truth do banco. `prisma generate` cria types TypeScript. Runtime via `supabase-js`.
 
 ### D4: RLS para Multi-Tenancy
+
 **Escolha:** Políticas RLS em toda tabela, filtrando por `household_id`.
 **Rationale:** Enforced no banco — impossível vazar dados entre famílias.
 
 ### D5: Hexagonal (Ports & Adapters)
+
 **Escolha:** Domínio em `core/`, adapters em `adapters/`, UI em Quasar.
 **Rationale:** Permite trocar Supabase sem alterar lógica. Facilita testes.
 
 ### D6: Deploy Vercel + Supabase
+
 **Escolha:** SPA/PWA no Vercel CDN. Backend no Supabase Cloud.
 **Rationale:** Zero-config, R$0/mês no MVP.
 
 ### D7: Foco no Mês Atual
+
 **Escolha:** MVP mostra apenas o mês corrente. Sem navegação de meses, sem histórico.
 **Rationale:** Reduz 40% da complexidade. O valor core (quem deve o quê AGORA) não depende de histórico.
 
 ## Risks / Trade-offs
 
-| Risco | Mitigação |
-|-------|-----------|
-| Vendor lock-in Supabase | Hexagonal — trocar `adapters/supabase/` |
-| Complexidade RLS | Começar simples, testar com seed data |
-| Drift Prisma ↔ Supabase | Regra: schema changes APENAS via Prisma |
+| Risco                   | Mitigação                                                        |
+| ----------------------- | ---------------------------------------------------------------- |
+| Vendor lock-in Supabase | Hexagonal — trocar `adapters/supabase/`                          |
+| Complexidade RLS        | Começar simples, testar com seed data                            |
+| Drift Prisma ↔ Supabase | Regra: schema changes APENAS via Prisma                          |
 | Sem comprovantes no MVP | Confiança baseada em transparência do painel, comprovantes em P1 |
-| Sem histórico no MVP | Dados ficam no banco — P1 adiciona navegação sem perda |
+| Sem histórico no MVP    | Dados ficam no banco — P1 adiciona navegação sem perda           |

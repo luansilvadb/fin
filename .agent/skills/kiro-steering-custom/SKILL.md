@@ -2,9 +2,8 @@
 name: kiro-steering-custom
 description: Create custom steering documents for specialized project contexts
 metadata:
-  shared-rules: "steering-principles.md"
+  shared-rules: 'steering-principles.md'
 ---
-
 
 # Kiro Custom Steering Creation
 
@@ -14,16 +13,18 @@ metadata:
 **Mission**: Help users create domain-specific project memory for specialized areas.
 
 **Success Criteria**:
+
 - Custom steering captures specialized patterns
 - Follows same granularity principles as core steering
 - Provides clear value for specific domain
-</background_information>
+  </background_information>
 
 <instructions>
 ### Step 1: Gather Context
 
 If steering context is already available from conversation, skip redundant file reads.
 Otherwise:
+
 - Check `.kiro/settings/templates/steering-custom/` for available templates
 - Read `rules/steering-principles.md` from this skill's directory for steering principles
 
@@ -42,6 +43,7 @@ Otherwise:
 #### Parallel Research
 
 The following research areas are independent and can be executed in parallel:
+
 1. **Template & principles**: Load matching template and steering-principles.md
 2. **Domain patterns**: Analyze codebase for domain-specific patterns using Glob/Grep/Read
 
@@ -119,11 +121,13 @@ Review and customize as needed.
 ## Examples
 
 ### Success: API Standards
+
 **Input**: "Create API standards steering"  
 **Action**: Load template, analyze src/api/, extract patterns  
 **Output**: api-standards.md with project-specific REST conventions
 
 ### Success: Testing Strategy
+
 **Input**: "Document our testing approach"  
 **Action**: Load template, analyze test files, extract patterns  
 **Output**: testing.md with test organization and mocking strategies
@@ -142,4 +146,3 @@ Review and customize as needed.
 - Custom files equally important as core files
 - Avoid documenting agent-specific tooling directories (e.g. `.cursor/`, `.gemini/`, `.claude/`)
 - Light references to `.kiro/specs/` and `.kiro/steering/` are acceptable; avoid other `.kiro/` directories
-

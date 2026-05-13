@@ -1,12 +1,24 @@
-import { SupabaseClient } from '@supabase/supabase-js';
-import { HouseholdPort } from 'src/core/ports/household-port';
-import { Household } from 'src/core/models/household';
-import { Member } from 'src/core/models/member';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { HouseholdPort } from 'src/core/ports/household-port';
+import type { Household } from 'src/core/models/household';
+import type { Member } from 'src/core/models/member';
+
+interface MemberRow {
+  id: string;
+  user_id: string;
+  household_id: string;
+  role: string;
+  percentage?: number;
+}
 
 export class SupabaseHouseholdAdapter implements HouseholdPort {
   constructor(private supabase: SupabaseClient) {}
 
-  async create(name: string, userId: string, splitMode: 'EQUAL' | 'PERCENTAGE'): Promise<Household> {
+  async create(
+    name: string,
+    userId: string,
+    splitMode: 'EQUAL' | 'PERCENTAGE',
+  ): Promise<Household> {
     const inviteCode = this.generateInviteCode();
 
     const { data: householdData, error: hError } = await this.supabase
@@ -17,13 +29,11 @@ export class SupabaseHouseholdAdapter implements HouseholdPort {
 
     if (hError) throw new Error(`Error creating household: ${hError.message}`);
 
-    const { error: mError } = await this.supabase
-      .from('members')
-      .insert({
-        user_id: userId,
-        household_id: householdData.id,
-        role: 'ADMIN',
-      });
+    const { error: mError } = await this.supabase.from('members').insert({
+      user_id: userId,
+      household_id: householdData.id,
+      role: 'ADMIN',
+    });
 
     if (mError) throw new Error(`Error adding admin member: ${mError.message}`);
 
@@ -44,13 +54,11 @@ export class SupabaseHouseholdAdapter implements HouseholdPort {
 
     if (hError || !household) throw new Error('Invalid invite code');
 
-    const { error: mError } = await this.supabase
-      .from('members')
-      .insert({
-        user_id: userId,
-        household_id: household.id,
-        role: 'MEMBER',
-      });
+    const { error: mError } = await this.supabase.from('members').insert({
+      user_id: userId,
+      household_id: household.id,
+      role: 'MEMBER',
+    });
 
     if (mError) throw new Error(`Error joining household: ${mError.message}`);
 
@@ -70,13 +78,18 @@ export class SupabaseHouseholdAdapter implements HouseholdPort {
 
     if (error) throw new Error(`Error fetching members: ${error.message}`);
 
-    return data.map((m: any) => ({
-      id: m.id,
-      userId: m.user_id,
-      householdId: m.household_id,
-      role: m.role as 'ADMIN' | 'MEMBER',
-      percentage: m.percentage,
-    }));
+    return data.map((m: MemberRow) => {
+      const member: Member = {
+        id: m.id,
+        userId: m.user_id,
+        householdId: m.household_id,
+        role: m.role as 'ADMIN' | 'MEMBER',
+      };
+      if (m.percentage !== null && m.percentage !== undefined) {
+        member.percentage = m.percentage;
+      }
+      return member;
+    });
   }
 
   async getInviteCode(householdId: string): Promise<string> {
@@ -106,6 +119,23 @@ export class SupabaseHouseholdAdapter implements HouseholdPort {
       .single();
 
     if (hError || !household) return null;
+
+    return {
+      id: household.id,
+      name: household.name,
+      inviteCode: household.invite_code,
+      splitMode: household.split_mode as 'EQUAL' | 'PERCENTAGE',
+    };
+  }
+
+  async getById(id: string): Promise<Household | null> {
+    const { data: household, error } = await this.supabase
+      .from('households')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (error || !household) return null;
 
     return {
       id: household.id,

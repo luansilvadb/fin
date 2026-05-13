@@ -2,20 +2,20 @@
 name: kiro-validate-gap
 description: Analyze implementation gap between requirements and existing codebase
 metadata:
-  shared-rules: "gap-analysis.md"
+  shared-rules: 'gap-analysis.md'
 ---
-
 
 # Implementation Gap Validation
 
 <background_information>
+
 - **Mission**: Analyze the gap between requirements and existing codebase to inform implementation strategy
 - **Success Criteria**:
   - Comprehensive understanding of existing codebase patterns and components
   - Clear identification of missing capabilities and integration challenges
   - Multiple viable implementation approaches evaluated
   - Technical research needs identified for design phase
-</background_information>
+    </background_information>
 
 <instructions>
 ## Core Task
@@ -36,6 +36,7 @@ Analyze implementation gap for feature **$1** based on approved requirements and
 #### Parallel Research
 
 The following research areas are independent and can be executed in parallel:
+
 1. **Codebase analysis**: Existing implementations, architecture patterns, integration points, extension possibilities
 2. **External dependency research**: Dependency compatibility, version constraints, known integration challenges (when needed)
 3. **Context loading**: Requirements, core steering, task-relevant extra steering, relevant local agent skills/playbooks, and gap-analysis rules
@@ -59,26 +60,28 @@ After all parallel research completes, synthesize findings for gap analysis.
 5. **Write Gap Analysis to Disk**:
 
    **Write the gap analysis to disk so it survives session boundaries and can be referenced during design phase.**
-
    - Save the gap analysis to `.kiro/specs/$1/research.md`
    - If the file already exists, append the new analysis (separated by a horizontal rule `---`) rather than overwriting previous research
    - Verify the file was written by reading it back
 
 ## Important Constraints
+
 - **Information over Decisions**: Provide analysis and options, not final implementation choices
 - **Multiple Options**: Present viable alternatives when applicable
 - **Thorough Investigation**: Use tools to deeply understand existing codebase
 - **Explicit Gaps**: Clearly flag areas needing research or investigation
 - **Context Discipline**: Start with core steering and expand only with analysis-relevant steering or use-case-aligned local agent skills/playbooks
-</instructions>
+  </instructions>
 
 ## Tool Guidance
+
 - **Read first**: Load spec, core steering, relevant local playbooks/agent skills, and rules before analysis
 - **Grep extensively**: Search codebase for patterns, conventions, and integration points
 - **WebSearch/WebFetch**: Research external dependencies and best practices when needed
 - **Write last**: Generate analysis only after complete investigation
 
 ## Output Description
+
 Provide output in the language specified in spec.json with:
 
 1. **Analysis Summary**: Brief overview (3-5 bullets) of scope, challenges, and recommendations
@@ -86,6 +89,7 @@ Provide output in the language specified in spec.json with:
 3. **Next Steps**: Guide user on proceeding to design phase
 
 **Format Requirements**:
+
 - Use Markdown headings for clarity
 - Keep summary concise (under 300 words)
 - Detailed analysis follows gap-analysis.md output guidelines
@@ -93,6 +97,7 @@ Provide output in the language specified in spec.json with:
 ## Safety & Fallback
 
 ### Error Scenarios
+
 - **Missing Requirements**: If requirements.md doesn't exist, stop with message: "Run `/kiro-spec-requirements $1` first to generate requirements"
 - **Requirements Not Approved**: If requirements not approved, warn user but proceed (gap analysis can inform requirement revisions)
 - **Empty Steering Directory**: Warn user that project context is missing and may affect analysis quality
@@ -102,6 +107,7 @@ Provide output in the language specified in spec.json with:
 ### Next Phase: Design Generation
 
 **If Gap Analysis Complete**:
+
 - Review gap analysis insights
 - Run `/kiro-spec-design $1` to create technical design document
 - Or `/kiro-spec-design $1 -y` to auto-approve requirements and proceed directly

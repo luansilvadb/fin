@@ -1,5 +1,5 @@
 <template>
-  <q-card class=" border-radius-lg overflow-hidden ">
+  <q-card class="overflow-hidden">
     <q-card-section class="q-pa-lg">
       <div class="row items-center justify-between">
         <div>
@@ -8,14 +8,7 @@
             {{ inviteCode }}
           </div>
         </div>
-        <q-btn
-          round
-          unelevated
-          color="primary"
-          icon="content_copy"
-          @click="copyCode"
-          class=""
-        >
+        <q-btn round unelevated color="primary" icon="content_copy" @click="copyCode" class="">
           <q-tooltip>Copiar código</q-tooltip>
         </q-btn>
       </div>
@@ -42,14 +35,14 @@ function copyCode() {
         type: 'positive',
         message: 'Código copiado!',
         timeout: 1000,
-        position: 'top'
+        position: 'top',
       });
     })
     .catch(() => {
       $q.notify({
         type: 'negative',
         message: 'Erro ao copiar código.',
-        position: 'top'
+        position: 'top',
       });
     });
 }

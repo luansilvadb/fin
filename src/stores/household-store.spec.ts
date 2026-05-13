@@ -32,7 +32,6 @@ vi.mock('src/core/services/household-service', () => ({
   }),
 }));
 
-
 describe('HouseholdStore', () => {
   beforeEach(() => {
     setActivePinia(createPinia());

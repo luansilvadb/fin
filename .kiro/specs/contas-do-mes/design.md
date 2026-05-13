@@ -83,9 +83,9 @@ model MonthlyBill {
 
 ## Requirements Traceability
 
-| Requirement | Summary          | Components                 |
-| ----------- | ---------------- | -------------------------- |
-| 1.1         | Recurring CRUD   | BillService, BillsPage     |
+| Requirement | Summary          | Components                      |
+| ----------- | ---------------- | ------------------------------- |
+| 1.1         | Recurring CRUD   | BillService, BillsPage          |
 | 2.1         | Auto-generation  | BillService (on dashboard load) |
 | 3.1         | Register Payment | BillService, PaymentDialog      |
 

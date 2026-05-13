@@ -4,4 +4,5 @@ export interface Member {
   householdId: string;
   role: 'ADMIN' | 'MEMBER';
   percentage?: number;
+  displayName?: string;
 }

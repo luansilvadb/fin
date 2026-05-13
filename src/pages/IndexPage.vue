@@ -1,24 +1,27 @@
 <template>
-  <q-page class="q-pa-lg ">
+  <q-page class="q-pa-lg">
     <div v-if="household" class="max-width-container">
       <div class="row q-col-gutter-lg">
         <div class="col-12 col-md-6">
           <h2 class="text-h4 text-weight-bold q-my-none q-mb-xl text-primary">
             {{ household.name }}
           </h2>
-          
+
           <div class="q-mb-xl">
             <InviteCodeCard :invite-code="household.inviteCode" />
           </div>
 
-          <q-card bordered class=" border-radius-lg ">
+          <q-card>
             <q-card-section>
               <div class="text-overline text-grey-5">CONFIGURAÇÕES DO LAR</div>
               <div class="row items-center q-mt-sm">
                 <q-icon name="balance" color="grey-5" size="20px" class="q-mr-sm" />
                 <div class="text-body1">
-                  Modo de Divisão: 
-                  <q-badge :label="household.splitMode === 'EQUAL' ? 'Igualitária' : 'Percentual'" color="primary" />
+                  Modo de Divisão:
+                  <q-badge
+                    :label="household.splitMode === 'EQUAL' ? 'Igualitária' : 'Percentual'"
+                    color="primary"
+                  />
                 </div>
               </div>
             </q-card-section>

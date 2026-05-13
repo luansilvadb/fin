@@ -1,6 +1,7 @@
 # Implementation Plan: projeto-base
 
 ## 1. Scaffold e Estrutura Inicial
+
 - [x] 1.1 Inicializar o projeto Quasar v2 com Vite e PWA (P)
   - Executar `npm init quasar` e selecionar: Quasar v2, Vue 3, Vite, TypeScript, PWA, Pinia, ESLint + Prettier.
   - O projeto deve compilar e abrir no browser via `npx quasar dev`.
@@ -14,6 +15,7 @@
   - _Boundary: src/_
 
 ## 2. Infraestrutura de Dados e Backend
+
 - [x] 2.1 Configurar Prisma para gerenciamento de Schema (P)
   - Instalar `prisma` como dev dependency.
   - Inicializar com `npx prisma init` e configurar `prisma/schema.prisma` para PostgreSQL.

@@ -7,20 +7,24 @@
 ## Directory Patterns
 
 ### Core (Domain)
+
 **Location**: `src/core/`  
 **Purpose**: Modelos de dados, portas (interfaces) e serviços de lógica pura.  
 **Example**: `src/core/services/BalanceService.ts`
 
 ### Adapters (Infrastructure)
+
 **Location**: `src/adapters/`  
 **Purpose**: Implementação das portas para serviços externos.  
 **Example**: `src/adapters/supabase/SupabaseAuthAdapter.ts`
 
 ### UI (View)
+
 **Location**: `src/pages/`, `src/components/`, `src/layouts/`  
-**Purpose**: Componentes Vue e layouts Quasar.  
+**Purpose**: Componentes Vue e layouts Quasar.
 
 ### State (Stores)
+
 **Location**: `src/stores/`  
 **Purpose**: Pinia stores que orquestram a comunicação entre UI e Core.
 
@@ -33,11 +37,12 @@
 ## Import Organization
 
 ```typescript
-import { BalanceService } from 'src/core/services/BalanceService'
-import { useAuthStore } from 'src/stores/auth-store'
+import { BalanceService } from 'src/core/services/BalanceService';
+import { useAuthStore } from 'src/stores/auth-store';
 ```
 
 **Path Aliases**:
+
 - `src/`: Raiz do código fonte (configurado no Quasar/TS)
 
 ## Code Organization Principles
@@ -47,4 +52,5 @@ import { useAuthStore } from 'src/stores/auth-store'
 - **Business Logic belongs in Services**: Evitar lógica complexa dentro de stores ou componentes.
 
 ---
+
 _Estrutura desenhada para escalabilidade e manutenção desacoplada._

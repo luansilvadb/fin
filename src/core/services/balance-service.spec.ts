@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach, type Mocked } from 'vitest';
+/* eslint-disable @typescript-eslint/unbound-method */
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BalanceService } from './balance-service';
 import type { BalancePort } from '../ports/balance-port';
 import type { BillPort } from '../ports/bill-port';
@@ -7,29 +8,40 @@ import type { CardPort } from '../ports/card-port';
 
 describe('BalanceService', () => {
   let service: BalanceService;
-  const mockBalancePort = {
+  const mockBalancePort: BalancePort = {
     registerSettlement: vi.fn(),
     getSettlements: vi.fn(),
-  } as unknown as Mocked<BalancePort>;
-  const mockBillPort = {
+    deleteSettlement: vi.fn(),
+  };
+  const mockBillPort: BillPort = {
+    getRecurringExpenses: vi.fn(),
+    createRecurringExpense: vi.fn(),
+    updateRecurringExpense: vi.fn(),
+    archiveRecurringExpense: vi.fn(),
     getMonthlyBills: vi.fn(),
-  } as unknown as Mocked<BillPort>;
-  const mockHouseholdPort = {
-    getById: vi.fn(),
+    createMonthlyBill: vi.fn(),
+    updateMonthlyBill: vi.fn(),
+    registerPayment: vi.fn(),
+  };
+  const mockHouseholdPort: HouseholdPort = {
+    create: vi.fn(),
+    joinByCode: vi.fn(),
     getMembers: vi.fn(),
-  } as unknown as Mocked<HouseholdPort>;
-  const mockCardPort = {
+    getInviteCode: vi.fn(),
+    getHouseholdByUserId: vi.fn(),
+    getById: vi.fn(),
+  };
+  const mockCardPort: CardPort = {
     getCards: vi.fn(),
+    createCard: vi.fn(),
     getTransactions: vi.fn(),
-  } as unknown as Mocked<CardPort>;
+    createTransaction: vi.fn(),
+    deleteTransaction: vi.fn(),
+    deleteCard: vi.fn(),
+  };
 
   beforeEach(() => {
-    service = new BalanceService(
-      mockBalancePort,
-      mockBillPort,
-      mockHouseholdPort,
-      mockCardPort,
-    );
+    service = new BalanceService(mockBalancePort, mockBillPort, mockHouseholdPort, mockCardPort);
     vi.clearAllMocks();
   });
 
@@ -74,12 +86,12 @@ describe('BalanceService', () => {
       },
     ];
 
-    mockHouseholdPort.getById.mockResolvedValue(household);
-    mockHouseholdPort.getMembers.mockResolvedValue(members);
-    mockBillPort.getMonthlyBills.mockResolvedValue(bills);
-    mockBalancePort.getSettlements.mockResolvedValue(settlements);
-    mockCardPort.getCards.mockResolvedValue([]);
-    mockCardPort.getTransactions.mockResolvedValue([]);
+    vi.mocked(mockHouseholdPort.getById).mockResolvedValue(household);
+    vi.mocked(mockHouseholdPort.getMembers).mockResolvedValue(members);
+    vi.mocked(mockBillPort.getMonthlyBills).mockResolvedValue(bills);
+    vi.mocked(mockBalancePort.getSettlements).mockResolvedValue(settlements);
+    vi.mocked(mockCardPort.getCards).mockResolvedValue([]);
+    vi.mocked(mockCardPort.getTransactions).mockResolvedValue([]);
 
     const results = await service.calculateBalances(
       'h1',
@@ -120,12 +132,12 @@ describe('BalanceService', () => {
       },
     ];
 
-    mockHouseholdPort.getById.mockResolvedValue(household);
-    mockHouseholdPort.getMembers.mockResolvedValue(members);
-    mockBillPort.getMonthlyBills.mockResolvedValue([]);
-    mockBalancePort.getSettlements.mockResolvedValue([]);
-    mockCardPort.getCards.mockResolvedValue(cards);
-    mockCardPort.getTransactions.mockResolvedValue(cardTransactions);
+    vi.mocked(mockHouseholdPort.getById).mockResolvedValue(household);
+    vi.mocked(mockHouseholdPort.getMembers).mockResolvedValue(members);
+    vi.mocked(mockBillPort.getMonthlyBills).mockResolvedValue([]);
+    vi.mocked(mockBalancePort.getSettlements).mockResolvedValue([]);
+    vi.mocked(mockCardPort.getCards).mockResolvedValue(cards);
+    vi.mocked(mockCardPort.getTransactions).mockResolvedValue(cardTransactions);
 
     const results = await service.calculateBalances(
       'h1',
@@ -180,12 +192,12 @@ describe('BalanceService', () => {
       },
     ];
 
-    mockHouseholdPort.getById.mockResolvedValue(household);
-    mockHouseholdPort.getMembers.mockResolvedValue(members);
-    mockBillPort.getMonthlyBills.mockResolvedValue(bills);
-    mockBalancePort.getSettlements.mockResolvedValue([]);
-    mockCardPort.getCards.mockResolvedValue([]);
-    mockCardPort.getTransactions.mockResolvedValue([]);
+    vi.mocked(mockHouseholdPort.getById).mockResolvedValue(household);
+    vi.mocked(mockHouseholdPort.getMembers).mockResolvedValue(members);
+    vi.mocked(mockBillPort.getMonthlyBills).mockResolvedValue(bills);
+    vi.mocked(mockBalancePort.getSettlements).mockResolvedValue([]);
+    vi.mocked(mockCardPort.getCards).mockResolvedValue([]);
+    vi.mocked(mockCardPort.getTransactions).mockResolvedValue([]);
 
     const results = await service.calculateBalances(
       'h1',
@@ -200,4 +212,3 @@ describe('BalanceService', () => {
     expect(m2.netBalance).toBe(40);
   });
 });
-

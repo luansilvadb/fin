@@ -3,10 +3,10 @@ name: kiro-spec-batch
 description: Create complete specs (requirements, design, tasks) for all features in roadmap.md using parallel sub-agent dispatch by dependency wave.
 ---
 
-
 # Spec Batch
 
 <background_information>
+
 - **Success Criteria**:
   - All features have complete spec files (spec.json, requirements.md, design.md, tasks.md)
   - Dependency ordering respected (upstream specs complete before downstream)
@@ -14,7 +14,7 @@ description: Create complete specs (requirements, design, tasks) for all feature
   - Cross-spec consistency verified (data models, interfaces, naming)
   - Mixed roadmap context understood without breaking `## Specs (dependency order)` parsing
   - Controller context stays lightweight (sub-agents do the heavy work)
-</background_information>
+    </background_information>
 
 <instructions>
 
@@ -29,7 +29,7 @@ description: Create complete specs (requirements, design, tasks) for all feature
 3. If present, also read for context:
    - `## Existing Spec Updates`
    - `## Direct Implementation Candidates`
-   Do not include these in dependency-wave execution; they are awareness-only inputs for sequencing and consistency review.
+     Do not include these in dependency-wave execution; they are awareness-only inputs for sequencing and consistency review.
 4. For each pending feature in `## Specs (dependency order)`, verify `.kiro/specs/<feature>/brief.md` exists
 5. If any brief.md is missing, stop and report: "Missing brief.md for: [list]. Run `/kiro-discovery` to generate briefs first."
 
@@ -42,6 +42,7 @@ Group pending features into waves based on dependencies:
 - **Wave N**: Features whose dependencies are all in earlier waves or already completed
 
 Display the execution plan:
+
 ```
 Spec Batch Plan:
   Wave 1 (parallel): app-foundation
@@ -76,6 +77,7 @@ Create a complete specification for feature "{feature-name}".
 Antigravity does not support programmatic sub-agent dispatch. Execute features in the wave sequentially in the main context.
 
 **After all sub-agents in the wave complete**:
+
 1. Verify each feature has: spec.json, requirements.md, design.md, tasks.md
 2. If any feature failed, report the error and continue with features that succeeded
 3. Display wave completion: "Wave N complete: [features]. Files verified."
@@ -86,6 +88,7 @@ Antigravity does not support programmatic sub-agent dispatch. Execute features i
 After all waves complete, perform a cross-spec consistency review. This is the highest-value quality gate -- it catches issues that per-spec review gates cannot.
 
 Read ALL generated specs and check for consistency across the entire project:
+
 - `.kiro/specs/*/design.md` (primary: contains interfaces, data models, architecture)
 - `.kiro/specs/*/requirements.md` (for scope and acceptance criteria)
 - `.kiro/specs/*/tasks.md` (for boundary annotations only -- read _Boundary:_ lines, skip task descriptions)
@@ -94,6 +97,7 @@ Read ALL generated specs and check for consistency across the entire project:
 Reading priority: Focus on design.md files (they contain interfaces, data models, architecture). For requirements.md, focus on section headings and acceptance criteria. For tasks.md, focus on _Boundary:_ annotations.
 
 Check:
+
 1. **Data model consistency**: Same entities defined consistently across specs (field names, types, relationships)
 2. **Interface alignment**: Where spec A outputs what spec B consumes, do contracts match exactly?
 3. **No duplicate functionality**: Any capability specified in more than one spec?
@@ -108,6 +112,7 @@ Check:
 Output: CONSISTENT areas + ISSUES with (which specs, what's inconsistent, suggested fix).
 
 **After the review completes**:
+
 - **Critical/important issues found**: Fix each affected spec to apply the suggested fixes. If the issue is really a decomposition problem (for example boundary overlap or one spec carrying multiple independent seams), stop and return to roadmap/discovery instead of papering over it locally. Re-run cross-spec review after fixes (max 3 remediation rounds).
 - **Minor issues only**: Report them for user awareness, proceed to Step 5.
 - **No issues**: Proceed to Step 5.
@@ -120,6 +125,7 @@ Output: CONSISTENT areas + ISSUES with (which specs, what's inconsistent, sugges
 4. If roadmap.md includes `Existing Spec Updates` or `Direct Implementation Candidates`, leave them untouched and mention them as remaining follow-up items unless already explicitly completed elsewhere
 
 Display final summary:
+
 ```
 Spec Batch Complete:
   ✓ app-foundation: X requirements, Y design components, Z tasks
@@ -137,6 +143,7 @@ Next: Review generated specs, then start implementation with /kiro-impl <feature
 </instructions>
 
 ## Critical Constraints
+
 - **Controller stays lightweight**: Only read roadmap.md and brief.md existence checks in main context. All spec generation happens in sub-agents.
 - **Wave ordering is strict**: Never start a wave until all features in previous waves are complete.
 - **Parallel within waves**: All features in the same wave should be dispatched in parallel if multi-agent is available.
@@ -147,17 +154,21 @@ Next: Review generated specs, then start implementation with /kiro-impl <feature
 ## Safety & Fallback
 
 **Sub-agent failure**:
+
 - Log the error, skip the failed feature
 - Continue with remaining features in the wave
 - Report failed features in the summary
 - Suggest: "Run `/kiro-spec-quick <feature> --auto` manually for failed features."
 
 **Circular dependencies**:
+
 - If dependency graph has cycles, report the cycle and stop
 - Suggest: "Fix dependency ordering in roadmap.md"
 
 **Roadmap not found**:
+
 - Stop and report: "No roadmap.md found. Run `/kiro-discovery` first."
 
 **All specs already complete**:
+
 - Report: "All specs in roadmap.md are already complete. Nothing to do."

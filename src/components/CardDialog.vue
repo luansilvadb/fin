@@ -1,6 +1,6 @@
 <template>
   <q-dialog v-model="show" persistent>
-    <q-card style="min-width: 350px" class=" border-radius-lg">
+    <q-card style="min-width: 350px">
       <q-card-section class="row items-center q-pb-none">
         <div class="text-h6">Novo Cartão</div>
         <q-space />
@@ -11,13 +11,15 @@
         <q-form @submit="onSubmit" class="q-gutter-md">
           <q-input
             v-model="form.name"
-            label="Nome do Cartão (ex: Nubank João)" filled
+            label="Nome do Cartão (ex: Nubank João)"
+            filled
             :rules="[(val) => !!val || 'Nome é obrigatório']"
           />
 
           <q-select
             v-model="form.holderId"
-            label="Dono do Cartão" filled
+            label="Dono do Cartão"
+            filled
             :options="memberOptions"
             emit-value
             map-options
@@ -26,12 +28,7 @@
 
           <div class="row justify-end q-mt-md">
             <q-btn label="Cancelar" flat v-close-popup />
-            <q-btn
-              label="Salvar"
-              type="submit"
-              color="primary"
-              :loading="loading"
-            />
+            <q-btn label="Salvar" type="submit" color="primary" :loading="loading" />
           </div>
         </q-form>
       </q-card-section>
@@ -90,7 +87,7 @@ async function onSubmit() {
     emit('saved');
     show.value = false;
     form.value = { name: '', holderId: '' };
-  } catch (err) {
+  } catch (_err) {
     $q.notify({
       type: 'negative',
       message: 'Erro ao cadastrar cartão',
