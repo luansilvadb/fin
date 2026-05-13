@@ -14,7 +14,7 @@
 
 ## 2. Lógica de Negócio e Estado
 
-- [ ] 2.1 Criar a store `household-store.ts` (P)
+- [x] 2.1 Criar a store `household-store.ts` (P)
   - Gerenciar o lar atual e a lista de membros.
   - _Requirements: 3.1_
   - _Boundary: src/stores/_
