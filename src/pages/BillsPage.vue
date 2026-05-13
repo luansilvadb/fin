@@ -41,58 +41,33 @@
       </div>
     </div>
 
-    <!-- Modals (Simplified for Task 3.1, will be refined in 3.2) -->
-    <q-dialog v-model="showRecurringDialog">
-      <q-card dark class="bg-grey-10" style="min-width: 350px">
-        <q-card-section>
-          <div class="text-h6">Despesas Recorrentes</div>
-        </q-card-section>
-        <q-card-section class="q-pt-none">
-          <div v-for="exp in recurringExpenses" :key="exp.id" class="q-mb-sm row justify-between items-center">
-            <span>{{ exp.name }} (Dia {{ exp.dueDay }})</span>
-            <q-btn flat round dense icon="delete" color="negative" size="sm" @click="onArchiveExpense(exp.id)" />
-          </div>
-          <q-separator dark class="q-my-md" />
-          <div class="column q-gutter-sm">
-            <q-input v-model="newExpense.name" dark label="Nome (ex: Aluguel)" dense />
-            <q-input v-model.number="newExpense.estimatedVal" dark type="number" label="Valor Estimado" dense />
-            <q-input v-model.number="newExpense.dueDay" dark type="number" label="Dia de Vencimento" dense />
-            <q-btn color="primary" label="Adicionar" class="q-mt-sm" @click="onCreateExpense" />
-          </div>
-        </q-card-section>
-        <q-card-actions align="right">
-          <q-btn flat label="Fechar" color="primary" v-close-popup />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
+    <RecurringExpensesDialog
+      v-model="showRecurringDialog"
+      :expenses="recurringExpenses"
+      @add="onCreateExpense"
+      @archive="onArchiveExpense"
+    />
 
-    <q-dialog v-model="showPaymentDialog">
+    <PaymentDialog
+      v-model="showPaymentDialog"
+      :bill="selectedBill"
+      :expense-name="selectedBill ? getExpenseName(selectedBill.expenseId) : ''"
+      :member-options="memberOptions"
+      :default-member-id="currentMemberId"
+      @confirm="onConfirmPayment"
+    />
+
+    <q-dialog v-model="showEditValueDialog">
       <q-card dark class="bg-grey-10" style="min-width: 300px">
         <q-card-section>
-          <div class="text-h6">Registrar Pagamento</div>
-          <div class="text-caption text-grey-5">{{ selectedBill?.expenseId }}</div>
+          <div class="text-h6">Editar Valor Estimado</div>
         </q-card-section>
         <q-card-section class="q-pt-none">
-          <q-select 
-            v-model="paymentData.memberId" 
-            :options="memberOptions" 
-            dark 
-            label="Quem pagou?" 
-            emit-value
-            map-options
-            class="q-mb-md"
-          />
-          <q-input 
-            v-model.number="paymentData.actualVal" 
-            dark 
-            type="number" 
-            label="Valor Real Pago" 
-            prefix="R$"
-          />
+          <q-input v-model.number="editValueData" dark type="number" filled prefix="R$" />
         </q-card-section>
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="primary" v-close-popup />
-          <q-btn label="Confirmar" color="primary" @click="confirmPayment" />
+          <q-btn label="Salvar" color="primary" @click="saveNewValue" />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -100,11 +75,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, reactive } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { useBillStore } from 'src/stores/bill-store';
 import { useHouseholdStore } from 'src/stores/household-store';
 import { useAuthStore } from 'src/stores/auth-store';
 import BillCard from 'src/components/BillCard.vue';
+import RecurringExpensesDialog from 'src/components/RecurringExpensesDialog.vue';
+import PaymentDialog from 'src/components/PaymentDialog.vue';
 import { MonthlyBill } from 'src/core/models/monthly-bill';
 
 const billStore = useBillStore();
@@ -117,21 +94,16 @@ const recurringExpenses = computed(() => billStore.recurringExpenses);
 
 const showRecurringDialog = ref(false);
 const showPaymentDialog = ref(false);
+const showEditValueDialog = ref(false);
 const selectedBill = ref<MonthlyBill | null>(null);
-
-const newExpense = reactive({
-  name: '',
-  estimatedVal: 0,
-  dueDay: 1
-});
-
-const paymentData = reactive({
-  memberId: '',
-  actualVal: 0
-});
+const editValueData = ref(0);
 
 const memberOptions = computed(() => 
   householdStore.members.map(m => ({ label: m.userId, value: m.id }))
+);
+
+const currentMemberId = computed(() => 
+  householdStore.members.find(m => m.userId === authStore.user?.id)?.id || ''
 );
 
 onMounted(async () => {
@@ -156,23 +128,20 @@ const getDueDay = (id: string) => {
   return exp ? exp.dueDay : 1;
 };
 
-const onCreateExpense = async () => {
+const onCreateExpense = async (data: { name: string, estimatedVal: number, dueDay: number }) => {
   if (!householdStore.currentHousehold) return;
   await billStore.createRecurringExpense(
     householdStore.currentHousehold.id,
-    newExpense.name,
-    newExpense.estimatedVal,
-    newExpense.dueDay
+    data.name,
+    data.estimatedVal,
+    data.dueDay
   );
-  // Refresh bills
   const today = new Date();
   await billStore.loadMonthlyBills(
     householdStore.currentHousehold.id, 
     today.getMonth() + 1, 
     today.getFullYear()
   );
-  newExpense.name = '';
-  newExpense.estimatedVal = 0;
 };
 
 const onArchiveExpense = async (id: string) => {
@@ -182,27 +151,29 @@ const onArchiveExpense = async (id: string) => {
 
 const onPayBill = (bill: MonthlyBill) => {
   selectedBill.value = bill;
-  paymentData.actualVal = bill.actualVal;
-  paymentData.memberId = householdStore.members.find(m => m.userId === authStore.user?.id)?.id || '';
   showPaymentDialog.value = true;
 };
 
-const confirmPayment = async () => {
+const onConfirmPayment = async (data: { memberId: string, actualVal: number }) => {
   if (!selectedBill.value) return;
   await billStore.registerPayment(
     selectedBill.value.id,
-    paymentData.memberId,
-    paymentData.actualVal
+    data.memberId,
+    data.actualVal
   );
   showPaymentDialog.value = false;
 };
 
 const onEditValue = (bill: MonthlyBill) => {
-  // Simple prompt for now
-  const newVal = prompt('Novo valor:', bill.actualVal.toString());
-  if (newVal !== null) {
-    billStore.updateBillValue(bill, parseFloat(newVal));
-  }
+  selectedBill.value = bill;
+  editValueData.value = bill.actualVal;
+  showEditValueDialog.value = true;
+};
+
+const saveNewValue = async () => {
+  if (!selectedBill.value) return;
+  await billStore.updateBillValue(selectedBill.value, editValueData.value);
+  showEditValueDialog.value = false;
 };
 </script>
 

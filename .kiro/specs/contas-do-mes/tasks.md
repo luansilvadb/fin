@@ -30,7 +30,7 @@
   - _Requirements: 2.2, 4.1_
   - _Boundary: src/pages/_
 
-- [ ] 3.2 Criar Modais de CRUD e Pagamento (P)
+- [x] 3.2 Criar Modais de CRUD e Pagamento (P)
   - `PaymentDialog.vue` para registrar quem pagou e o valor real.
   - _Requirements: 2.3, 3.1_
   - _Boundary: src/components/_
