@@ -1,6 +1,6 @@
 <template>
   <q-dialog v-model="show" persistent>
-    <q-card style="min-width: 350px" class="bg-dark text-white border-radius-lg">
+    <q-card style="min-width: 350px" class=" border-radius-lg">
       <q-card-section class="row items-center q-pb-none">
         <div class="text-h6">Novo Cartão</div>
         <q-space />
@@ -11,17 +11,13 @@
         <q-form @submit="onSubmit" class="q-gutter-md">
           <q-input
             v-model="form.name"
-            label="Nome do Cartão (ex: Nubank João)"
-            dark
-            filled
+            label="Nome do Cartão (ex: Nubank João)" filled
             :rules="[(val) => !!val || 'Nome é obrigatório']"
           />
 
           <q-select
             v-model="form.holderId"
-            label="Dono do Cartão"
-            dark
-            filled
+            label="Dono do Cartão" filled
             :options="memberOptions"
             emit-value
             map-options

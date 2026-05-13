@@ -1,11 +1,11 @@
 <template>
   <div class="members-list">
-    <div class="text-h6 q-mb-md flex items-center text-white">
+    <div class="text-h6 q-mb-md flex items-center ">
       <q-icon name="groups" color="primary" class="q-mr-sm" />
       Membros do Lar ({{ members.length }})
     </div>
     
-    <q-list dark bordered separator class="border-radius-lg overflow-hidden bg-grey-10 shadow-4">
+    <q-list bordered separator class="border-radius-lg overflow-hidden ">
       <q-item v-for="member in members" :key="member.id" class="q-py-md">
         <q-item-section avatar>
           <q-avatar color="primary" text-color="white" font-size="18px">
@@ -14,7 +14,7 @@
         </q-item-section>
 
         <q-item-section>
-          <q-item-label class="text-weight-bold text-white">
+          <q-item-label class="text-weight-bold ">
             {{ member.userId.split('@')[0] }}
           </q-item-label>
           <q-item-label caption class="text-grey-5">

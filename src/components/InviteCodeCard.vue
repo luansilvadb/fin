@@ -1,5 +1,5 @@
 <template>
-  <q-card class="bg-grey-10 text-white border-radius-lg overflow-hidden shadow-8">
+  <q-card class=" border-radius-lg overflow-hidden ">
     <q-card-section class="q-pa-lg">
       <div class="row items-center justify-between">
         <div>
@@ -14,7 +14,7 @@
           color="primary"
           icon="content_copy"
           @click="copyCode"
-          class="shadow-2"
+          class=""
         >
           <q-tooltip>Copiar código</q-tooltip>
         </q-btn>

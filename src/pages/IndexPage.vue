@@ -1,5 +1,5 @@
 <template>
-  <q-page class="q-pa-lg bg-dark text-white">
+  <q-page class="q-pa-lg ">
     <div v-if="household" class="max-width-container">
       <div class="row q-col-gutter-lg">
         <div class="col-12 col-md-6">
@@ -11,7 +11,7 @@
             <InviteCodeCard :invite-code="household.inviteCode" />
           </div>
 
-          <q-card dark bordered class="bg-grey-10 border-radius-lg shadow-4">
+          <q-card bordered class=" border-radius-lg ">
             <q-card-section>
               <div class="text-overline text-grey-5">CONFIGURAÇÕES DO LAR</div>
               <div class="row items-center q-mt-sm">

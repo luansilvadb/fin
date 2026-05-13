@@ -1,6 +1,6 @@
 <template>
   <q-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
-    <q-card dark class="bg-grey-10 border-radius-lg shadow-24" style="min-width: 350px">
+    <q-card class=" border-radius-lg " style="min-width: 350px">
       <q-card-section class="row items-center">
         <div class="text-h6 text-weight-bold">Registrar Pagamento</div>
         <q-space />
@@ -15,9 +15,7 @@
         <div class="column q-gutter-lg">
           <q-select 
             v-model="form.memberId" 
-            :options="memberOptions" 
-            dark 
-            filled
+            :options="memberOptions" filled
             label="Quem realizou o pagamento?" 
             emit-value
             map-options
@@ -28,9 +26,7 @@
           </q-select>
 
           <q-input 
-            v-model.number="form.actualVal" 
-            dark 
-            filled 
+            v-model.number="form.actualVal" filled 
             type="number" 
             label="Valor Total Pago" 
             prefix="R$"

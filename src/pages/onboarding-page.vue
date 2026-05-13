@@ -1,6 +1,6 @@
 <template>
-  <q-page class="flex flex-center bg-dark text-white q-pa-md">
-    <div class="onboarding-card q-pa-xl shadow-10 border-radius-lg">
+  <q-page class="flex flex-center q-pa-md">
+    <div class="onboarding-card q-pa-xl border-radius-lg">
       <div class="text-center q-mb-xl">
         <q-icon name="home" size="64px" color="primary" class="q-mb-md" />
         <h1 class="text-h4 text-weight-bold q-my-none">Bem-vindo ao DIVI</h1>
@@ -32,7 +32,7 @@
 
     <!-- Create Dialog -->
     <q-dialog v-model="showCreateDialog" persistent>
-      <q-card style="min-width: 350px" class="bg-dark text-white">
+      <q-card style="min-width: 350px" class="">
         <q-card-section>
           <div class="text-h6">Criar Novo Lar</div>
         </q-card-section>
@@ -40,9 +40,7 @@
         <q-card-section class="q-pt-none">
           <q-input
             v-model="newHouseholdName"
-            label="Nome do Lar"
-            dark
-            filled
+            label="Nome do Lar" filled
             class="q-mb-md"
             placeholder="Ex: Família Silva"
             autofocus
@@ -73,7 +71,7 @@
 
     <!-- Join Dialog -->
     <q-dialog v-model="showJoinDialog" persistent>
-      <q-card style="min-width: 350px" class="bg-dark text-white">
+      <q-card style="min-width: 350px" class="">
         <q-card-section>
           <div class="text-h6">Entrar em um Lar</div>
         </q-card-section>
@@ -81,9 +79,7 @@
         <q-card-section class="q-pt-none">
           <q-input
             v-model="inviteCode"
-            label="Código de Convite"
-            dark
-            filled
+            label="Código de Convite" filled
             mask="AAAAAA"
             hint="Código de 6 caracteres"
             placeholder="ABCDEF"

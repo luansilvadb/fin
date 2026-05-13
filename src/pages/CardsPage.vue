@@ -1,5 +1,5 @@
 <template>
-  <q-page class="q-pa-md bg-black text-white">
+  <q-page class="q-pa-md bg-black ">
     <!-- Header -->
     <div class="row items-center q-mb-xl">
       <div class="col">
@@ -28,7 +28,7 @@
         :key="card.id"
         class="col-12 col-md-6 col-lg-4"
       >
-        <q-card dark bordered class="bg-grey-10 border-radius-lg shadow-4">
+        <q-card bordered class=" border-radius-lg ">
           <q-card-section>
             <div class="row items-center no-wrap">
               <q-icon name="credit_card" color="primary" size="md" />
@@ -51,7 +51,7 @@
               </q-btn>
             </div>
 
-            <q-separator dark class="q-my-md" />
+            <q-separator class="q-my-md" />
 
             <!-- Member Usage Summary -->
             <div class="text-subtitle2 q-mb-sm text-grey-5 uppercase-tracking">
@@ -86,11 +86,9 @@
       <q-table
         :rows="cardStore.transactions"
         :columns="columns"
-        row-key="id"
-        dark
-        flat
+        row-key="id" flat
         bordered
-        class="bg-grey-10 border-radius-lg"
+        class=" border-radius-lg"
         :loading="cardStore.loading"
         no-data-label="Nenhuma transação encontrada para este mês."
       >
@@ -240,8 +238,7 @@ async function deleteTransaction(id: string) {
     title: 'Confirmar Exclusão',
     message: 'Deseja realmente excluir esta transação?',
     cancel: true,
-    persistent: true,
-    dark: true,
+    persistent: true, : true,
   }).onOk(async () => {
     try {
       await cardStore.deleteTransaction(id);

@@ -1,5 +1,5 @@
 <template>
-  <q-page class="q-pa-lg bg-dark text-white">
+  <q-page class="q-pa-lg ">
     <div class="max-width-container">
       <div class="row items-center justify-between q-mb-xl">
         <h2 class="text-h4 text-weight-bold q-my-none text-primary">
@@ -58,12 +58,12 @@
     />
 
     <q-dialog v-model="showEditValueDialog">
-      <q-card dark class="bg-grey-10" style="min-width: 300px">
+      <q-card class="" style="min-width: 300px">
         <q-card-section>
           <div class="text-h6">Editar Valor Estimado</div>
         </q-card-section>
         <q-card-section class="q-pt-none">
-          <q-input v-model.number="editValueData" dark type="number" filled prefix="R$" />
+          <q-input v-model.number="editValueData" type="number" filled prefix="R$" />
         </q-card-section>
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="primary" v-close-popup />

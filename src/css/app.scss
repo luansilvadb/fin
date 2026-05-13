@@ -1,1 +1,65 @@
 // app global css
+
+body {
+  background-color: #fbfaf9; // Warm Canvas
+  color: #474645; // Graphite
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+// Typography overrides for headers
+h1, h2, h3, h4, h5, h6,
+.text-h1, .text-h2, .text-h3, .text-h4, .text-h5, .text-h6 {
+  font-family: 'Fraunces', ui-serif, Georgia, serif;
+  color: #343433; // Charcoal Primary
+  font-weight: 500;
+}
+
+.text-h1, h1 { letter-spacing: -2.11px; }
+.text-h2, h2, .text-h3, h3 { letter-spacing: -1.14px; }
+.text-h4, h4, .text-h5, h5 { letter-spacing: -0.44px; }
+
+// Component Overrides
+
+.q-btn {
+  border-radius: 32px !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 500;
+  
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.q-card {
+  border-radius: 10px;
+  box-shadow: #f2f0ed 0px 0px 0px 1px inset !important; 
+  background-color: #ffffff;
+  
+  // Remove default quasar shadows
+  &.q-card--bordered {
+    border: none;
+  }
+}
+
+// Remove default shadows from elements that usually have them in Quasar
+.shadow-1, .shadow-2, .shadow-3, .shadow-4, .shadow-5 {
+  box-shadow: none !important;
+}
+
+// Centralized Layout
+.q-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Header without drop shadow
+.q-header {
+  box-shadow: rgba(0, 0, 0, 0.04) 0px 0px 0px 1px !important;
+  background-color: #fbfaf9 !important;
+  color: #343433 !important;
+}
+
+// Inputs
+.q-field--outlined .q-field__control {
+  border-radius: 10px;
+}

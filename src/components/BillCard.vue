@@ -1,5 +1,5 @@
 <template>
-  <q-card dark bordered class="bill-card bg-grey-10 border-radius-lg shadow-4 q-mb-md">
+  <q-card bordered class="bill-card border-radius-lg q-mb-md">
     <q-card-section>
       <div class="row items-center justify-between no-wrap">
         <div class="column">
@@ -26,7 +26,7 @@
       </div>
     </q-card-section>
 
-    <q-separator dark />
+    <q-separator />
 
     <q-card-actions align="right" class="q-px-md">
       <q-btn 

@@ -1,6 +1,6 @@
 <template>
   <q-dialog :model-value="modelValue" @update:model-value="$emit('update:modelValue', $event)">
-    <q-card dark class="bg-grey-10 border-radius-lg shadow-24" style="min-width: 400px">
+    <q-card class=" border-radius-lg " style="min-width: 400px">
       <q-card-section class="row items-center">
         <div class="text-h6 text-weight-bold">Despesas Recorrentes</div>
         <q-space />
@@ -10,7 +10,7 @@
       <q-card-section class="q-pt-none">
         <div class="text-subtitle2 text-grey-5 q-mb-md">Gerencie as contas que se repetem todo mês.</div>
         
-        <q-list dark bordered separator class="border-radius-md bg-grey-9">
+        <q-list bordered separator class="border-radius-md ">
           <q-item v-for="exp in expenses" :key="exp.id" class="q-py-md">
             <q-item-section>
               <q-item-label class="text-weight-bold">{{ exp.name }}</q-item-label>
@@ -43,9 +43,7 @@
           <div class="text-subtitle2 text-primary q-mb-md">Adicionar Nova</div>
           <div class="column q-gutter-md">
             <q-input 
-              v-model="form.name" 
-              dark 
-              filled 
+              v-model="form.name" filled 
               label="Nome da Conta" 
               placeholder="ex: Internet, Aluguel"
               dense
@@ -53,9 +51,7 @@
             <div class="row q-col-gutter-md">
               <div class="col-6">
                 <q-input 
-                  v-model.number="form.estimatedVal" 
-                  dark 
-                  filled 
+                  v-model.number="form.estimatedVal" filled 
                   type="number" 
                   label="Valor Estimado" 
                   prefix="R$"
@@ -64,9 +60,7 @@
               </div>
               <div class="col-6">
                 <q-input 
-                  v-model.number="form.dueDay" 
-                  dark 
-                  filled 
+                  v-model.number="form.dueDay" filled 
                   type="number" 
                   label="Dia Vencimento" 
                   dense
