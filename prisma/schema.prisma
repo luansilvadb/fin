@@ -12,8 +12,8 @@ datasource db {
 model Household {
   id          String   @id @default(uuid())
   name        String
-  inviteCode  String   @unique
-  splitMode   String   // 'EQUAL' | 'PERCENTAGE'
+  inviteCode  String   @unique @map("invite_code")
+  splitMode   String   @map("split_mode") // 'EQUAL' | 'PERCENTAGE'
   members     Member[]
 
   @@map("households")
@@ -21,12 +21,13 @@ model Household {
 
 model Member {
   id           String    @id @default(uuid())
-  userId       String    @unique
-  householdId  String
+  userId       String    @unique @map("user_id")
+  householdId  String    @map("household_id")
   role         String    // 'ADMIN' | 'MEMBER'
   percentage   Float?    // Only for 'PERCENTAGE' mode
   household    Household @relation(fields: [householdId], references: [id])
 
   @@map("members")
 }
+
 
