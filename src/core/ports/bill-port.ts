@@ -1,5 +1,5 @@
-import { RecurringExpense } from '../models/recurring-expense';
-import { MonthlyBill } from '../models/monthly-bill';
+import type { RecurringExpense } from '../models/recurring-expense';
+import type { MonthlyBill } from '../models/monthly-bill';
 
 export interface BillPort {
   // Recurring Expenses

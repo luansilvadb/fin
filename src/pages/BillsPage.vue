@@ -82,7 +82,7 @@ import { useAuthStore } from 'src/stores/auth-store';
 import BillCard from 'src/components/BillCard.vue';
 import RecurringExpensesDialog from 'src/components/RecurringExpensesDialog.vue';
 import PaymentDialog from 'src/components/PaymentDialog.vue';
-import { MonthlyBill } from 'src/core/models/monthly-bill';
+import type { MonthlyBill } from 'src/core/models/monthly-bill';
 
 const billStore = useBillStore();
 const householdStore = useHouseholdStore();

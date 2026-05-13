@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BillService } from './bill-service';
-import { BillPort } from '../ports/bill-port';
+import type { BillPort } from '../ports/bill-port';
 
 describe('BillService', () => {
   let service: BillService;
@@ -16,7 +16,7 @@ describe('BillService', () => {
       createMonthlyBill: vi.fn(),
       updateMonthlyBill: vi.fn(),
       registerPayment: vi.fn(),
-    } as any;
+    } as unknown as vi.Mocked<BillPort>;
 
     service = new BillService(mockAdapter);
   });

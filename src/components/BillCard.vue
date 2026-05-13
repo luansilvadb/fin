@@ -50,7 +50,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { MonthlyBill } from 'src/core/models/monthly-bill';
+import type { MonthlyBill } from 'src/core/models/monthly-bill';
 
 const props = defineProps<{
   bill: MonthlyBill;

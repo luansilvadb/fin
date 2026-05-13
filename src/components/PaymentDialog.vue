@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { reactive, watch } from 'vue';
-import { MonthlyBill } from 'src/core/models/monthly-bill';
+import type { MonthlyBill } from 'src/core/models/monthly-bill';
 
 const props = defineProps<{
   modelValue: boolean;

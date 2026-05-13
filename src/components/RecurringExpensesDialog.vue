@@ -95,7 +95,7 @@
 
 <script setup lang="ts">
 import { reactive } from 'vue';
-import { RecurringExpense } from 'src/core/models/recurring-expense';
+import type { RecurringExpense } from 'src/core/models/recurring-expense';
 
 const props = defineProps<{
   modelValue: boolean;

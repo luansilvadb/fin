@@ -2,8 +2,8 @@ import { defineStore } from 'pinia';
 import { supabase } from 'src/boot/supabase';
 import { SupabaseBillAdapter } from 'src/adapters/supabase/supabase-bill-adapter';
 import { BillService } from 'src/core/services/bill-service';
-import { RecurringExpense } from 'src/core/models/recurring-expense';
-import { MonthlyBill } from 'src/core/models/monthly-bill';
+import type { RecurringExpense } from 'src/core/models/recurring-expense';
+import type { MonthlyBill } from 'src/core/models/monthly-bill';
 
 const adapter = new SupabaseBillAdapter(supabase);
 const billService = new BillService(adapter);
@@ -22,8 +22,8 @@ export const useBillStore = defineStore('bill', {
       this.error = null;
       try {
         this.recurringExpenses = await billService.getRecurringExpenses(householdId);
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
       } finally {
         this.loading = false;
       }
@@ -34,8 +34,8 @@ export const useBillStore = defineStore('bill', {
       this.error = null;
       try {
         this.monthlyBills = await billService.syncAndGetBills(householdId, month, year);
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
       } finally {
         this.loading = false;
       }
@@ -52,8 +52,8 @@ export const useBillStore = defineStore('bill', {
           dueDay
         });
         this.recurringExpenses.push(newExpense);
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
         throw err;
       } finally {
         this.loading = false;
@@ -68,8 +68,8 @@ export const useBillStore = defineStore('bill', {
         if (index !== -1) {
           this.monthlyBills[index] = updatedBill;
         }
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
         throw err;
       }
     },
@@ -82,8 +82,8 @@ export const useBillStore = defineStore('bill', {
         if (index !== -1) {
           this.monthlyBills[index] = updatedBill;
         }
-      } catch (err: any) {
-        this.error = err.message;
+      } catch (err: unknown) {
+        this.error = err instanceof Error ? err.message : String(err);
         throw err;
       }
     }

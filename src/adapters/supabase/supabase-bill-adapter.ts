@@ -1,7 +1,27 @@
-import { SupabaseClient } from '@supabase/supabase-js';
-import { BillPort } from 'src/core/ports/bill-port';
-import { RecurringExpense } from 'src/core/models/recurring-expense';
-import { MonthlyBill, BillStatus } from 'src/core/models/monthly-bill';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { BillPort } from 'src/core/ports/bill-port';
+import type { RecurringExpense } from 'src/core/models/recurring-expense';
+import type { MonthlyBill, BillStatus } from 'src/core/models/monthly-bill';
+
+interface RecurringExpenseRow {
+  id: string;
+  household_id: string;
+  name: string;
+  estimated_val: number;
+  due_day: number;
+  archived: boolean;
+}
+
+interface MonthlyBillRow {
+  id: string;
+  expense_id: string;
+  month: number;
+  year: number;
+  actual_val: number;
+  paid_by?: string;
+  paid_at?: string;
+  status: string;
+}
 
 export class SupabaseBillAdapter implements BillPort {
   constructor(private supabase: SupabaseClient) {}
@@ -132,7 +152,7 @@ export class SupabaseBillAdapter implements BillPort {
     return this.mapMonthlyBill(data);
   }
 
-  private mapRecurringExpense(row: any): RecurringExpense {
+  private mapRecurringExpense(row: RecurringExpenseRow): RecurringExpense {
     return {
       id: row.id,
       householdId: row.household_id,
@@ -143,7 +163,7 @@ export class SupabaseBillAdapter implements BillPort {
     };
   }
 
-  private mapMonthlyBill(row: any): MonthlyBill {
+  private mapMonthlyBill(row: MonthlyBillRow): MonthlyBill {
     return {
       id: row.id,
       expenseId: row.expense_id,

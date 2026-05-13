@@ -2,8 +2,8 @@ import { defineStore } from 'pinia';
 import { supabase } from 'src/boot/supabase';
 import { SupabaseHouseholdAdapter } from 'src/adapters/supabase/supabase-household-adapter';
 import { HouseholdService } from 'src/core/services/household-service';
-import { Household } from 'src/core/models/household';
-import { Member } from 'src/core/models/member';
+import type { Household } from 'src/core/models/household';
+import type { Member } from 'src/core/models/member';
 
 const adapter = new SupabaseHouseholdAdapter(supabase);
 const householdService = new HouseholdService(adapter);

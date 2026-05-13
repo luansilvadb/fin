@@ -1,6 +1,6 @@
-import { BillPort } from '../ports/bill-port';
-import { RecurringExpense } from '../models/recurring-expense';
-import { MonthlyBill } from '../models/monthly-bill';
+import type { BillPort } from '../ports/bill-port';
+import type { RecurringExpense } from '../models/recurring-expense';
+import type { MonthlyBill } from '../models/monthly-bill';
 
 export class BillService {
   constructor(private adapter: BillPort) {}
