@@ -25,7 +25,7 @@
 
 ## 3. Interface de Usuário (UI)
 
-- [ ] 3.1 Criar `BillsPage.vue` e `BillCard.vue` (P)
+- [x] 3.1 Criar `BillsPage.vue` e `BillCard.vue` (P)
   - Visualização em lista com badges de status (Paga, Pendente, Atrasada).
   - _Requirements: 2.2, 4.1_
   - _Boundary: src/pages/_

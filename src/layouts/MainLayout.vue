@@ -47,7 +47,13 @@ const linksList: EssentialLinkProps[] = [
     title: 'Meu Lar',
     caption: 'Membros e Configurações',
     icon: 'home',
-    link: '/onboarding', // For now
+    link: '/',
+  },
+  {
+    title: 'Contas do Mês',
+    caption: 'Despesas Recorrentes',
+    icon: 'receipt_long',
+    link: '/bills',
   },
 ];
 

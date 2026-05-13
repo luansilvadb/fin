@@ -1,20 +1,12 @@
 <template>
-  <q-item
-    clickable
-    tag="a"
-    target="_blank"
-    :href="link"
-  >
-    <q-item-section
-      v-if="icon"
-      avatar
-    >
-      <q-icon :name="icon" />
+  <q-item clickable :to="link" class="text-grey-4">
+    <q-item-section v-if="icon" avatar>
+      <q-icon :name="icon" color="primary" />
     </q-item-section>
 
     <q-item-section>
-      <q-item-label>{{ title }}</q-item-label>
-      <q-item-label caption>{{ caption }}</q-item-label>
+      <q-item-label class="text-weight-medium">{{ title }}</q-item-label>
+      <q-item-label caption class="text-grey-6">{{ caption }}</q-item-label>
     </q-item-section>
   </q-item>
 </template>
@@ -25,7 +17,7 @@ export interface EssentialLinkProps {
   caption?: string;
   link?: string;
   icon?: string;
-};
+}
 
 withDefaults(defineProps<EssentialLinkProps>(), {
   caption: '',
