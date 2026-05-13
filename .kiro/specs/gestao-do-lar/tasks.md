@@ -21,7 +21,7 @@
 
 ## 3. Interface de Usuário (UI)
 
-- [ ] 3.1 Criar `OnboardingPage.vue` (P)
+- [x] 3.1 Criar `OnboardingPage.vue` (P)
   - Tela com duas opções: "Criar um lar" ou "Entrar com código".
   - _Requirements: 1.1, 2.1_
   - _Boundary: src/pages/_
