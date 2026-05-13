@@ -18,7 +18,7 @@
   - _Requirements: 2.1_
   - _Boundary: src/core/services/_
 
-- [ ] 2.2 Criar a store `bill-store.ts` (P)
+- [x] 2.2 Criar a store `bill-store.ts` (P)
   - Gerenciar a lista de contas e ações de pagamento.
   - _Requirements: 4.1_
   - _Boundary: src/stores/_
