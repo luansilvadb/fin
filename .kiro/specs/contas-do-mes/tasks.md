@@ -13,7 +13,7 @@
 
 ## 2. Lógica e Estado
 
-- [ ] 2.1 Implementar `BillService.ts` com lógica de geração (P)
+- [x] 2.1 Implementar `BillService.ts` com lógica de geração (P)
   - Garantir que as contas do mês atual existam ao carregar o dashboard.
   - _Requirements: 2.1_
   - _Boundary: src/core/services/_
